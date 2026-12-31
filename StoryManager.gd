@@ -16,7 +16,13 @@ var affection: Dictionary = {}
 var trust: Dictionary = {}
 var visited: Dictionary = {}
 var stats: Dictionary = {}
-var cash: int = 0
+var cash: int = 0:
+	set(value):
+		cash = value
+		# 收店后仍可出货或上报。按最终余额判定欠款，不能重收当日费用。
+		# 营业期间保留昨夜的结论，已接入的监控由独立的剧情事件解除。
+		if int(flags.get("settled_day", 0)) == day:
+			flags["in_debt"] = cash < 0
 var initial_cash: int = 0
 var currency := "元"
 var day: int = 1
@@ -27,6 +33,7 @@ var day_fees: Dictionary = {}
 ## Day 4 起：卡座拾音片 / 走私通道归属与每日分账（存档持久字段）。
 const SMUGGLING_DAILY_CUTS: Array[int] = [0, 12, 16, 20, 24]
 const CIA_BUG_ONETIME_PAYOUTS: Array[int] = [0, 40, 85, 130, 170]
+const D4_BUG_COUNT := 4
 var d4_bugs_planted: int = 0
 var smuggling_owner: String = "none"
 var smuggling_daily_cut: int = 0
@@ -116,13 +123,9 @@ func get_story_node(node_id: String = "") -> Dictionary:
 func mark_visited(node_id: String) -> void:
 	visited[node_id] = true
 
-## 进入节点时套用节点级 set_flags（选项级 set_flags 走 apply_effects）。
-## 没有这个函数的话，写在节点上的 set_flags 永远不会生效。
+## Main 在首次进入节点时调用，重绘与读档不重复扣款或改变关系。
 func enter_node(node: Dictionary) -> void:
-	_apply_set_flags(node.get("set_flags", {}))
-	# 节点级现金效果（用于「被罚 15 元」这类没有选项的结算）。
-	if node.has("cash"):
-		cash += int(node["cash"])
+	apply_effects(node)
 
 # ---------- 条件 ----------
 
@@ -255,6 +258,10 @@ func apply_effects(option: Dictionary) -> void:
 func preview_of(option: Dictionary) -> String:
 	if not has_ability("empathy"):
 		return ""
+	# 拒绝委托时，关系变化取决于下一处分支选中的对白。
+	if option.get("preview_branch", false):
+		var fork := get_story_node(str(option["next"]))
+		option = get_story_node(resolve_branch(fork))
 	var rel: Dictionary = option.get("relationship", {})
 	var tru: Dictionary = option.get("trust", {})
 	var ids: Array = []
@@ -565,7 +572,7 @@ func report_stash_intel(id: String) -> Dictionary:
 	var rep := str(item.get("intel_report_flag", ""))
 	if rep != "":
 		flags[rep] = true
-	# 举报马特奥 = 破了中情局那头的默约，Day 4 霍尔的台词会用到。
+	# 保留既有存档名，表示已把技师的身份交给科尔。
 	if rep == "reported_mateo" or id == "item_valve":
 		flags["broke_vow"] = true
 	note_black_trade()
@@ -578,6 +585,17 @@ func report_stash_intel(id: String) -> Dictionary:
 func is_booth_node(node: Dictionary = {}) -> bool:
 	var n: Dictionary = node if not node.is_empty() else get_story_node()
 	return str(n.get("mode", "")) == "booth"
+
+func d4_exposed_count() -> int:
+	return int(stats.get("d4_exposed", 0))
+
+func d4_unused_bugs() -> int:
+	if not has_flag("cole_bugs"):
+		return 0
+	return maxi(0, D4_BUG_COUNT - d4_bugs_planted - d4_exposed_count())
+
+func can_plant_bug(node: Dictionary) -> bool:
+	return bool(node.get("allow_bug_plant", false)) and d4_unused_bugs() > 0
 
 ## 卡座判定的纯函数：只认「必含 / 禁忌」，不管 mix 是否命中固定酒谱，也不限制料数。
 ## 拒付只有四种：空杯、缺必含、含禁忌原料、含禁忌加料。
@@ -648,12 +666,13 @@ func resolve_booth(ingredients: Array, additive_id: String = "none", plant_bug: 
 		day_ok += 1
 	# 拾音片：只有接了活（cole_bugs）且节点允许时才生效
 	var bug_result := "none"
-	if plant_bug and bool(node.get("allow_bug_plant", false)) and has_flag("cole_bugs"):
+	if plant_bug and can_plant_bug(node):
 		if outcome == "refuse":
 			flags["d4_bug_exposed"] = true
+			stats["d4_exposed"] = d4_exposed_count() + 1
 			bug_result = "exposed"
 		else:
-			d4_bugs_planted = clampi(d4_bugs_planted + 1, 0, 4)
+			d4_bugs_planted += 1
 			var target_flag := str(node.get("bug_target_flag", ""))
 			if target_flag != "":
 				flags[target_flag] = true
@@ -696,7 +715,7 @@ func d4_can_submit() -> bool:
 func resolve_d4_submit_cia() -> Dictionary:
 	if not d4_can_submit():
 		return {"ok": false, "reason": "现在没有可交回的录音"}
-	var bugs := clampi(d4_bugs_planted, 0, 4)
+	var bugs := clampi(d4_bugs_planted, 0, D4_BUG_COUNT)
 	var payout := CIA_BUG_ONETIME_PAYOUTS[bugs]
 	var cut := SMUGGLING_DAILY_CUTS[bugs]
 	cash += payout
@@ -706,7 +725,9 @@ func resolve_d4_submit_cia() -> Dictionary:
 	flags["cole_bugs"] = false
 	flags["d4_night_resolved"] = true
 	_check_soviet_monitor_trigger("cia_d4_bugs")
-	var receipt := "录音交回科尔，一次性报酬 +%d 元；次日起分账 +%d 元/天。" % [payout, cut]
+	var receipt := "录音已交科尔，今晚到账 %d 元。明日起每天分账 %d 元。" % [payout, cut]
+	if has_flag("soviet_monitored"):
+		receipt += "一局已将这笔入账标为异常。"
 	flags["d4_receipt"] = receipt
 	return {"ok": true, "payout": payout, "cut": cut, "receipt": receipt}
 
@@ -715,7 +736,7 @@ func resolve_d4_submit_dia() -> Dictionary:
 		return {"ok": false, "reason": "现在没有可转交的录音"}
 	if not has_flag("d4_hall_card"):
 		return {"ok": false, "reason": "尚未取得防务后勤联络渠道"}
-	var bugs := clampi(d4_bugs_planted, 0, 4)
+	var bugs := clampi(d4_bugs_planted, 0, D4_BUG_COUNT)
 	var cut := SMUGGLING_DAILY_CUTS[bugs]
 	smuggling_owner = "dia"
 	smuggling_daily_cut = cut
@@ -729,21 +750,25 @@ func resolve_d4_submit_dia() -> Dictionary:
 	if has_flag("soviet_monitored") or has_flag("in_debt"):
 		clear_soviet_monitoring_by_dia()
 	flags["d4_night_resolved"] = true
-	var receipt := "录音转交霍尔，纳入军口；次日起分账 +%d 元/天，与科尔决裂。" % cut
+	var receipt := "录音已交霍尔，通道转归防务后勤。明日起每天分账 %d 元。与科尔决裂。" % cut
 	flags["d4_receipt"] = receipt
 	return {"ok": true, "cut": cut, "receipt": receipt}
 
 func resolve_d4_call_kgb_hotline() -> Dictionary:
 	if d4_bugs_planted != 0:
-		return {"ok": false, "reason": "手里还有拾音片，先处理掉"}
+		return {"ok": false, "reason": "已有录音，无法走举报热线"}
 	if has_flag("d4_night_resolved"):
 		return {"ok": false, "reason": "今晚的处置已经完成"}
+	var evidence := d4_unused_bugs()
 	flags["kgb_hotline_called"] = true
-	if has_flag("cole_bugs"):
-		flags["kgb_hotline_evidence"] = true
-		flags["cole_bugs"] = false
+	flags["kgb_hotline_evidence"] = evidence > 0
+	stats["kgb_evidence_count"] = evidence
+	flags["cole_bugs"] = false
 	flags["d4_night_resolved"] = true
-	var receipt := "记录已登记，保持店面正常营业。明天安全局的人会直接过来接洽。"
+	var receipt := "一局已登记举报，未交物证。"
+	if evidence > 0:
+		receipt = "一局已登记举报及 %d 枚未用的拾音片。" % evidence
+	receipt += "请照常营业，明天派人接洽。"
 	flags["d4_receipt"] = receipt
 	return {"ok": true, "receipt": receipt}
 

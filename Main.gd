@@ -134,7 +134,7 @@ func _on_advance() -> void:
 	if story.day == 4 and node.get("type") == "day_end":
 		if not story.has_flag("d4_night_resolved") and story.has_flag("cole_bugs") and not d4_leave_warned:
 			d4_leave_warned = true
-			notice = "今晚尚未处置录音：再点继续表示按兵不动。"
+			notice = "再点继续会扣下录音，今晚不分账。" if story.d4_bugs_planted > 0 else "还没录到内容。再点继续会对科尔失约。"
 			_render_node()
 			return
 		story.on_leave_day()
@@ -227,7 +227,7 @@ func _open_bar() -> void:
 		if not pref_add.is_empty():
 			bits.append("加料推荐 " + "/".join(pref_add.map(func(x): return data.additive_short(str(x)))))
 		booth_note = "　".join(bits)
-	var bug_available := booth and bool(node.get("allow_bug_plant", false)) and story.has_flag("cole_bugs")
+	var bug_available := booth and story.can_plant_bug(node)
 	bar.open_for(node, story.has_ability("empathy"), intel, story.currency, tip, additives_unlocked, story.flags, booth, booth_note, bug_available)
 
 func _on_served(recipe_id: String, additive_id: String) -> void:
@@ -267,7 +267,7 @@ func _on_booth_served(ingredients: Array, additive_id: String, plant_bug: bool) 
 	if str(result.get("bug_result", "")) == "planted":
 		notice += "　拾音片已粘上"
 	elif str(result.get("bug_result", "")) == "exposed":
-		notice += "　拾音片被发现"
+		notice += "　拾音片被客人扣下"
 	_render_node()
 
 func _on_save() -> void:
@@ -303,18 +303,23 @@ func _close_panels() -> void:
 func _d4_camp_text() -> String:
 	if story.has_flag("d4_night_resolved"):
 		return "【今晚情报与通道处置】" + str(story.flags.get("d4_receipt", "今晚的处置已完成。"))
-	return "【今晚情报与通道处置】已贴片 %d / 4。\n不点任何处置直接继续 = 按兵不动。" % story.d4_bugs_planted
+	if not story.has_flag("cole_bugs"):
+		return "【科尔的委托】已拒绝，未收拾音片。可向一局举报，也可直接收店。"
+	var tally := "【拾音片】录成 %d 桌，客人扣下 %d 枚，未用 %d 枚。" % [
+		story.d4_bugs_planted, story.d4_exposed_count(), story.d4_unused_bugs()]
+	return tally + ("直接继续将扣下录音。" if story.d4_bugs_planted > 0 else "不举报就收店，算对科尔失约。")
 
 func _d4_camp_options() -> Array:
 	if story.has_flag("d4_night_resolved"):
 		return []
-	var bugs := clampi(story.d4_bugs_planted, 0, 4)
+	var bugs := clampi(story.d4_bugs_planted, 0, StoryManager.D4_BUG_COUNT)
 	var list: Array = []
 	if story.d4_can_submit():
 		var payout: int = StoryManager.CIA_BUG_ONETIME_PAYOUTS[bugs]
 		var cut: int = StoryManager.SMUGGLING_DAILY_CUTS[bugs]
+		var risk := " · 触发一局预警" if story.has_flag("soviet_monitored") else ""
 		list.append({
-			"text": "将录音交回科尔（+%d 元 · 次日起分账 +%d 元/天）" % [payout, cut],
+			"text": "将录音交回科尔（今晚 +%d 元 · 明日起 +%d 元/天%s）" % [payout, cut, risk],
 			"action": "d4_cia",
 		})
 		var dia_text := ""
@@ -322,13 +327,12 @@ func _d4_camp_options() -> Array:
 			dia_text = "将录音转交霍尔（纳入军口 · 平账摘监控 · 分账 +%d 元/天 · 与科尔决裂）" % cut
 		else:
 			dia_text = "将录音转交霍尔（纳入军口 · 保住分账 +%d 元/天 · 与科尔决裂）" % cut
-		list.append({"text": dia_text, "action": "d4_dia"})
+		if story.has_flag("d4_hall_card"):
+			list.append({"text": dia_text, "action": "d4_dia"})
 	elif bugs == 0:
-		var hot := ""
-		if story.has_flag("cole_bugs"):
-			hot = "拨打保卫局一局热线（上交 4 枚未拆封拾音片 · 明日安全局接洽）"
-		else:
-			hot = "拨打保卫局一局热线（举报中情局企图窃听 · 明日安全局接洽）"
+		var hot := "拨打保卫局一局热线（口头举报科尔 · 无物证）"
+		if story.d4_unused_bugs() > 0:
+			hot = "拨打保卫局一局热线（举报科尔并上交 %d 枚未用拾音片）" % story.d4_unused_bugs()
 		list.append({"text": hot, "action": "d4_kgb"})
 	return list
 
@@ -354,7 +358,7 @@ func _day_summary() -> String:
 	if story.has_flag("radio_skipped"):
 		lines.append("机体过载，连夜检修中，错过今晚电台播报")
 	if story.has_flag("in_debt"):
-		lines.append("已透支：审计组会追责")
+		lines.append("仍有欠款，打烊前可用暗格收入补足。")
 	return "\n".join(lines)
 
 func _update_status() -> void:

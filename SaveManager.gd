@@ -54,8 +54,8 @@ func load_progress(story: StoryManager) -> bool:
 	story.trust = _ints(data.get("trust", {}))
 	story.stats = _ints(data.get("stats", {}))
 	story.visited = data.get("visited", {})
-	story.cash = int(data.get("cash", story.cash))
 	story.day = int(data.get("day", story.day))
+	story.cash = int(data.get("cash", story.cash))
 	story.day_revenue = int(data.get("day_revenue", 0))
 	story.day_served = int(data.get("day_served", 0))
 	story.day_ok = int(data.get("day_ok", 0))
@@ -63,7 +63,24 @@ func load_progress(story: StoryManager) -> bool:
 	story.d4_bugs_planted = int(data.get("d4_bugs_planted", 0))
 	story.smuggling_owner = str(data.get("smuggling_owner", "none"))
 	story.smuggling_daily_cut = int(data.get("smuggling_daily_cut", 0))
+	_restore_story_context(story)
 	return true
+
+## 旧存档只有是否暴露、是否卖过消息。借已走过的对白还原，不补扣旧存档的关系值。
+func _restore_story_context(story: StoryManager) -> void:
+	if story.has_flag("sold_mira_to_cole") and story.visited.has("cole3_second"):
+		story.flags["mira_sold_late"] = true
+	if story.visited.has("cole3_reveal3"):
+		story.flags["cole_cert_offered"] = true
+	if story.has_flag("d4_bug_exposed") and not story.stats.has("d4_exposed"):
+		var exposed := 0
+		for i in range(1, StoryManager.D4_BUG_COUNT + 1):
+			if story.visited.has("b%d_4_exposed" % i):
+				exposed += 1
+		story.stats["d4_exposed"] = maxi(1, exposed)
+	# 刚跨进第四夜的旧档也可能带着补款前的标记。已发生的审定不追溯改写。
+	if story.day == 4 and not story.visited.has("morozov_debt1") and not story.visited.has("morozov_solvent"):
+		story.flags["in_debt"] = story.cash < 0
 
 ## JSON 读回来整数是浮点，还原成整数，免得旗标比较时 1.0 != 1。
 func _clean(source: Dictionary) -> Dictionary:

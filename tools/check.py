@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 
-SUITES = ("story_regression", "ui_regression", "layout_regression", "shift_check")
+SUITES = ("story_regression", "cole_regression", "ui_regression", "layout_regression", "shift_check")
 
 
 def main():
@@ -49,7 +49,7 @@ def main():
                 sys.exit(suite + " failed")
             if suite != "import" and not re.search(r"(?m)^RESULT 0 failures\b", log):
                 sys.exit(suite + " did not report success")
-    print("All four regression suites passed.")
+    print(f"All {len(SUITES)} regression suites passed.")
 
 
 if __name__ == "__main__":

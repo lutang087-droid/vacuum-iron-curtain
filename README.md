@@ -2,6 +2,10 @@
 
 月面停火区的四天夜班。以仿生调酒师的视角接待来客，调配饮品，在交易、情报与信任之间作选择。
 
+## 剧情资料（含剧透）
+
+[从序幕读到第四夜](docs/narrative/recap.md) · [科尔和霍尔](docs/narrative/cole.md) · [四桌与七种收场](docs/narrative/branches.md) · [逐场剧本与目录](docs/narrative/README.md) · [单文件合订本](docs/narrative/full.md)
+
 ## 在电脑上运行
 
 [下载 develop 工程 ZIP](https://github.com/lutang087-droid/vacuum-iron-curtain/archive/refs/heads/develop.zip)，解压后用 Godot 4.8 导入根目录的 `project.godot`，等待资源导入完成，按 **F5**。操作说明见[试运行指南](docs/README_试运行.md)。
@@ -25,6 +29,7 @@ Linux 环境需有 Python 3 和 Godot 4.8。运行 `python3 tools/check.py`，�
 | 测试 | 检查内容 |
 | --- | --- |
 | story_regression | 跨日旗标、情报条件、重复结算 |
+| cole_regression | 科尔两次报价、拒绝、四桌拾音片、补款与旧存档 |
 | ui_regression | 界面开关、调酒、存读档、重启确认 |
 | layout_regression | 1280×720 直接加载节点后的对话框边界 |
 | shift_check | 从序幕走到第四天结束的一条连续路线 |

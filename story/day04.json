@@ -71,7 +71,7 @@
     "morozov_paid": {
       "speaker": "morozov",
       "emotion": "平静",
-      "text": "联委的朋友似乎让你破费了。十几块钱买两天清静，在底舱倒也不算亏。",
+      "text": "巷口清静了。听说出入境那位还收了你的茶水钱？他倒是比我先记上了账。",
       "next": "morozov_id1"
     },
     "morozov_helped": {
@@ -89,7 +89,7 @@
     "morozov_id1": {
       "speaker": "morozov",
       "emotion": "公事公办",
-      "text": "莫罗佐夫，保卫局一局驻联委工作负责人。今天代联委与国安委国家安全技术局，对你的工作进行审定。",
+      "text": "莫罗佐夫，保卫局一局驻联委负责人。今天代联委和国家技术安全局来核账。",
       "next": "morozov_id2"
     },
     "morozov_id2": {
@@ -114,19 +114,19 @@
     "morozov_solvent": {
       "speaker": "morozov",
       "emotion": "合上纸夹",
-      "text": "昨晚后勤处的周期账单已经足额划扣。不错，说明这家铺子有基本的自持能力，不需要我们介入托管。",
+      "text": "昨晚关店时，后勤处的账已经结清。你的铺子能养活自己，暂时用不着我们担保。",
       "next": "morozov_rights"
     },
     "morozov_debt1": {
       "speaker": "morozov",
       "emotion": "语气平直",
-      "text": "昨晚后勤处的账单划扣失败。按治安监察处的章程，今天上午就该贴条断气。",
+      "text": "昨晚的账单扣完，到关店还差一笔。按后勤处的规矩，四十八小时内补不齐，铺子就得断气。",
       "next": "morozov_debt2"
     },
     "morozov_debt2": {
       "speaker": "morozov",
       "emotion": "停顿半拍",
-      "text": "不过我们和国家安全技术局商量过，我们认为频繁换人徒增核查成本。欠款已转成了保卫局担保的宽限展期——但我们将会对您的流水与订单进行监控，以确保您有偿付能力。",
+      "text": "换个酒保，又要重查一遍底档。我们同意给你担保展期。作为条件，一局会接入这台收银机，核对流水和订单。",
       "set_flags": {
         "soviet_monitored": true
       },
@@ -241,7 +241,17 @@
     "hall_open": {
       "place": "下层·底舱酒吧",
       "speaker": "旁白",
-      "text": "莫罗佐夫的脚步刚拐过走廊，门帘又被一把掀开。穿无衔深色防寒执勤服的男人回头盯了眼巷口，皱着眉坐上吧台，把一枚哑光军口金属证在台面边缘压了两秒，收回去。",
+      "text": "莫罗佐夫的脚步刚拐过走廊，门帘又被掀了起来。穿深色防寒服的男人看了眼巷口，把一枚金属证按在台面上，等我看清才收回去。",
+      "next": "hall_id"
+    },
+    "hall_id": {
+      "speaker": "hall",
+      "text": "霍尔，国防情报局，管西区防务后勤。那个自称补给承包商的科尔，替中情局办事。出了岔子，联委找的是我的签名。",
+      "next": "hall_slip"
+    },
+    "hall_slip": {
+      "speaker": "hall",
+      "text": "（他把一张领用单转向我。）科尔今天领了四枚拾音片。填的用途是检修管道。你说，他哪回进你这家店带过扳手？",
       "next": "hall_branch"
     },
     "hall_branch": {
@@ -275,7 +285,7 @@
     "hall_clean1": {
       "speaker": "hall",
       "emotion": "审视半秒",
-      "text": "看你表情，他没啃动你这块骨头。很好。",
+      "text": "他问过你护工的事吧？我翻过他发回去的电报。没从你这儿捞着什么。很好。",
       "next": "hall_mon_branch"
     },
     "hall_mon_branch": {
@@ -294,13 +304,13 @@
     "hall_clean_free1": {
       "speaker": "hall",
       "emotion": "冷哼",
-      "text": "保卫局盯着账本，极地站的人在卡座里喝闷酒，兰利那帮蠢货偏偏挑这间屋子搭私线。真要在这儿漏出中情局的尾巴，联委桌面上丢分量的是西区防务口。",
+      "text": "极地站的人肯在这儿喝酒，图的就是关上帘子能说两句实话。科尔要把这里变成中情局的中转站。出了事，谁还敢坐进来？",
       "next": "hall_clean_free2"
     },
     "hall_clean_free2": {
       "speaker": "hall",
       "emotion": "生硬",
-      "text": "你没接他的茬，省了我不少麻烦。以后姓科尔的再来，递蓝皮本子也好、塞私活也好，直接轰出去。实在缠着不放，报给西区防务后勤调度口。",
+      "text": "他再来派活，轰出去。要是手上有了录音，用这条西区防务后勤专线找我。",
       "next": "hall_order_a",
       "set_flags": {
         "d4_hall_card": true
@@ -309,13 +319,13 @@
     "hall_clean_mon1": {
       "speaker": "hall",
       "emotion": "烦躁",
-      "text": "万幸没碰兰利的东西。你要是收银机里插着东边监控，兜里还揣着中情局的线人证，我今晚就得按涉密事故把这儿直接封舱。",
+      "text": "还好你没替他办事。你这儿收一笔钱，东边就能拿它跟酒单对一遍。再收中情局的钱，麻烦就大了。",
       "next": "hall_clean_mon2"
     },
     "hall_clean_mon2": {
       "speaker": "hall",
       "emotion": "冷淡",
-      "text": "国安委那帮文官玩平衡玩脱了，把西区坏账白送给莫斯科人当探头。账是你自己欠的，防务口不给小铺子擦这种屁股。自己平掉，别让兰利的人进门；他再缠着不放，报给西区防务后勤调度口。",
+      "text": "欠账你自己想办法。空口一句科尔来过，我没法替你签字。要是拿到录音，走这条防务后勤专线。",
       "next": "hall_order_a",
       "set_flags": {
         "d4_hall_card": true
@@ -324,13 +334,36 @@
     "hall_sold1": {
       "speaker": "hall",
       "emotion": "冷声",
-      "text": "下两层那个护工的箱子，是你递给科尔的吧？别撇清，通讯截获不是摆设。",
-      "next": "hall_sold2"
+      "text": "那只保温箱的事，是你告诉科尔的吧？别急着摇头。我们截到了他的电报。",
+      "next": "hall_sale_timing"
+    },
+    "hall_sale_timing": {
+      "branch": [
+        {
+          "requires": {
+            "mira_sold_late": true
+          },
+          "next": "hall_sold_late"
+        },
+        {
+          "next": "hall_sold2"
+        }
+      ]
+    },
+    "hall_sold_late": {
+      "speaker": "hall",
+      "text": "你把交接单和那二十分钟卖给科尔的时候，旧药路已经断了。他在拿那个钟点对班表，准备换自己的人送。",
+      "next": "hall_sold_risk"
     },
     "hall_sold2": {
       "speaker": "hall",
       "emotion": "克制怒气",
-      "text": "中情局拿你这点边角料端了野药贩，转头就想自己接盘卖药。药吃废了工人、耽误了工期，挨骂的是五角大楼；更要命的是极地站的人也常来你这儿，兰利手脚不干净，把三边默契搅黄了谁兜得住？",
+      "text": "你说的那行字，让他翻到了西区井口的夜班交接单。那天夜里，他们就掐断了原来的送药线。现在他想自己接手。",
+      "next": "hall_sold_risk"
+    },
+    "hall_sold_risk": {
+      "speaker": "hall",
+      "text": "哪一瓶出了事，先倒下的是井下的工人。泵停了，问责函寄到我这儿。科尔连名字都不用留。",
       "next": "hall_sold3"
     },
     "hall_sold3": {
@@ -341,7 +374,7 @@
     "hall_sold4": {
       "speaker": "hall",
       "emotion": "警告",
-      "text": "这次算你不懂行，我不追究。科尔很快会拿证件和暗账拴你——别接。他再塞活，往这张卡的频段报个信，我把你名字从兰利备忘录里划掉。除此之外，管好你的吧台。",
+      "text": "别再拿顾客的事换钱。要是科尔又来派活，有录音就往这张卡的频段发。我得知道他把手伸到了哪儿。",
       "set_flags": {
         "d4_hall_card": true
       },
@@ -363,37 +396,40 @@
     "hall_cert_vow1": {
       "speaker": "hall",
       "emotion": "盯紧",
-      "text": "胆子不小。拿了中情局的蓝皮证，转手把外环修散热管的技师卖进兰利黑屋子，换四十五块钱？",
+      "text": "四十五块。我看到那个数，还以为他们总算肯给马特奥发津贴了。再一看，钱进了你的假证账户。你把他的名字报给科尔了？",
       "next": "hall_cert_vow2"
     },
     "hall_cert_vow2": {
       "speaker": "hall",
       "emotion": "压低嗓音",
-      "text": "那个拉美技师在西区外环排班表上挂着号。他一失踪，散热管线停工六小时，东边技术安全局已经发函问责。结果刚才保卫局一局就站在这个吧台前！",
-      "next": "hall_cert_pitch1"
+      "text": "今天点名，马特奥没来。住处空了，散热管线停了六个钟头。东区的问责函已经压在我桌上。你猜科尔那边记的是什么？",
+      "next": "hall_cert_pitch1",
+      "set_flags": {
+        "mateo_absence_known": true
+      }
     },
     "hall_cert_clean1": {
       "speaker": "hall",
       "emotion": "冷笑",
-      "text": "科尔给的那张深蓝色证，现在就揣在身上吧？别拿骗出入境小官的说辞糊弄我。",
+      "text": "科尔给了你一本蓝皮证。过贝尔那台机器倒是够用。翻过来看看，背面的账户归谁管？",
       "next": "hall_cert_clean2"
     },
     "hall_cert_clean2": {
       "speaker": "hall",
       "emotion": "压低嗓音",
-      "text": "兰利以为自己聪明，在西区铺子里安个带暗账的白手套。他们压根没打听，国安委刚把这儿的审定权拿去跟苏联一局做交换，极地站的人也把这儿当清静地。你揣着中情局的黑证站台，等于拿西区防务口的脑袋给兰利冲业绩。",
+      "text": "中情局拿你的铺子收消息，保卫局来查你的账，极地站的人还在这儿谈补给。三家都在你这一张桌上。出了事，联委先找我。",
       "next": "hall_cert_pitch1"
     },
     "hall_cert_pitch1": {
       "speaker": "hall",
       "emotion": "按住台面",
-      "text": "按条例我该连人带铺子交出去止损。可现在动静闹大了，莫斯科人等着看笑话，中方也得重新评估西区的安保成色。",
+      "text": "按规矩我该先把店封了。可我封了这间，他换一间就能接着干。我要知道他碰了哪几条线。",
       "next": "hall_cert_pitch2"
     },
     "hall_cert_pitch2": {
       "speaker": "hall",
       "emotion": "亮出强行接管方案",
-      "text": "给你两条路。继续替科尔当白手套，等保卫局或者兰利把你当弃子清掉；或者把蓝皮证和兰利伸过来的东西直接交给我——国防情报局把铺子划进西区防务后勤编外清单，给你换份真底档的实名备案。",
+      "text": "你把科尔要的录音交给我，蓝皮证作废。铺子挂到西区防务后勤名下，我替你申请一份能查得到的实名底档。",
       "next": "hall_cert_mon_branch"
     },
     "hall_cert_mon_branch": {
@@ -412,7 +448,7 @@
     "hall_cert_mon": {
       "speaker": "hall",
       "emotion": "补一句",
-      "text": "你欠后勤处那笔账，防务口走外包补贴一次性结清，按章程把保卫局插在收银机上的监控拔掉。西区的地盘，轮不到莫斯科人靠几十块坏账来管。",
+      "text": "后勤处那笔账，有缺口我们补。连收银机上的监控也一起撤下来。",
       "next": "hall_cert_card"
     },
     "hall_cert_card": {
@@ -423,7 +459,7 @@
     "hall_cert_rule": {
       "speaker": "hall",
       "emotion": "冷声",
-      "text": "规矩一条：别再碰兰利一分钱，别动工人和备件。科尔要是再拿这儿当跳板运东西、套消息，第一时间连物证带话递给军口。",
+      "text": "记住了，工人和备件都别再碰。科尔要是问起来，这杯酒我付的是现钱。",
       "set_flags": {
         "d4_hall_card": true
       },
@@ -433,7 +469,7 @@
       "type": "service",
       "customer": "hall",
       "mood": "压火",
-      "mood_deep": "替中情局和国安委的部门倾轧擦屁股",
+      "mood_deep": "要在联委追责前弄清科尔动过哪些线路",
       "order_text": "合成波本兑奎宁气水。",
       "recommend": [
         "whiskey_tonic"
@@ -456,7 +492,7 @@
       "type": "service",
       "customer": "hall",
       "mood": "压火",
-      "mood_deep": "替中情局和国安委的部门倾轧擦屁股",
+      "mood_deep": "要在联委追责前弄清科尔动过哪些线路",
       "order_text": "合成波本兑奎宁气水。",
       "recommend": [
         "whiskey_tonic"
@@ -479,24 +515,29 @@
       "speaker": "hall",
       "emotion": "抿了一口",
       "text": "行。把门看紧点。",
-      "next": "hall_leave"
+      "next": "hall_terms"
     },
     "hall_bad_a": {
       "speaker": "hall",
       "emotion": "皱眉",
       "text": "手艺不怎么样。但愿你闭嘴的本事比调酒强。",
-      "next": "hall_leave"
+      "next": "hall_terms"
     },
     "hall_ok_bc": {
       "speaker": "hall",
       "emotion": "放下杯子",
       "text": "手挺稳。科尔很快会找上门，自己掂量清楚站哪边。",
-      "next": "hall_leave"
+      "next": "hall_terms"
     },
     "hall_bad_bc": {
       "speaker": "hall",
       "emotion": "嗤笑",
-      "text": "酒兑成这样，中情局还肯往你身上押注，可见兰利真是没人了。自己想清楚。",
+      "text": "这杯钱我照付。你可想清楚，科尔付你的钱，买的是什么。",
+      "next": "hall_terms"
+    },
+    "hall_terms": {
+      "speaker": "hall",
+      "text": "（临走又停了一下。）有了录音，查实一条，我们接管一条。铺子算后勤外包，按天给你结。欠款和监控也归我们处理。今晚没现钱。",
       "next": "hall_leave"
     },
     "hall_leave": {
@@ -708,7 +749,7 @@
     },
     "zhou_case4_mon": {
       "speaker": "master_zhou",
-      "text": "（往收银终端扫了一眼。）至于终端上那点监控，账平了自然会撤，别为了几十块钱把店卖给刚才那两位就行。",
+      "text": "（往收银终端扫了一眼。）那点欠款，慢慢还。还清了再去办撤监控的手续。别为了几十块钱，把整间铺子都卖了。",
       "next": "zhou_leave"
     },
     "zhou_leave": {
@@ -902,6 +943,12 @@
           "next": "cole4_sold"
         },
         {
+          "requires": {
+            "cole_cert_offered": false
+          },
+          "next": "cole4_cold"
+        },
+        {
           "next": "cole4_clean"
         }
       ]
@@ -909,48 +956,58 @@
     "cole4_partner_vow": {
       "speaker": "cole",
       "emotion": "语速快",
-      "text": "外环那条稳压阀的线收得利索，兰利那边很满意。假证用着还顺手吧？今天把正事办了。",
+      "text": "外环那笔，四十五块，到账了吧？上头看了你报的名字，说这家店挑得好。",
       "next": "cole4_list1"
     },
     "cole4_partner_clean": {
       "speaker": "cole",
       "emotion": "敲敲名单",
-      "text": "证揣着也有两天了，该开张了。养个中转站不是让你光卖高球的。",
+      "text": "昨天给你办了证，今天总得让我知道，这间中转站能替我办点什么吧？",
       "next": "cole4_list1"
     },
     "cole4_sold": {
       "speaker": "cole",
       "emotion": "直奔主题",
-      "text": "昨天嫌蓝皮本子烫手，今天不谈名分，只谈现钱。上回那个保温箱的消息很值钱，这回价码翻几倍。",
+      "text": "上回你说了那只箱子的事，我付了钱。这回也一样。你给我消息，我给你现钱。",
       "next": "cole4_list1"
     },
     "cole4_clean": {
       "speaker": "cole",
       "emotion": "冷笑一声",
-      "text": "昨天没谈拢，算我开价没诚意。别急着赶人——你可以不认中情局，总不能跟一百七十块现钞过不去吧？",
+      "text": "昨天那本证你没拿。行，今天只做一晚的买卖。听完价钱，再决定要不要赶我出去。",
+      "next": "cole4_list1"
+    },
+    "cole4_cold": {
+      "speaker": "cole",
+      "text": "我昨晚坐在这儿，看你把酒一杯杯送进去。今天这笔买卖，整条街我只找得出你一个人来做。",
       "next": "cole4_list1"
     },
     "cole4_list1": {
       "speaker": "旁白",
-      "text": "他把名单推过来半寸，从夹克内袋摸出四枚米粒大小的哑光金属片，压在杯垫下。",
+      "text": "他把名单推过来半寸。四个名字，旁边写的全是卡座号。他从内袋摸出四枚米粒大的拾音片，压在杯垫下。",
       "next": "cole4_list2"
     },
     "cole4_list2": {
       "speaker": "cole",
       "emotion": "压低声音",
-      "text": "今晚四个卡座全满。西区货运调度、东区管网值班副手、极地站物资押运、还有联委后勤排班员——全是卡着各区物流脖子的人。",
+      "text": "西区货运调度、东区管网值班副手、极地站物资押运、联委后勤排班。四个人，各知道一段。今晚偏巧都在你这儿喝酒。",
       "next": "cole4_list3"
     },
     "cole4_list3": {
       "speaker": "cole",
       "emotion": "盯紧",
-      "text": "我的新走私线只差最后一张跨区换班表。你端酒进去时，把这四个拾音片顺手粘在桌沿底下。四桌全录齐，明早直接结一百七十块；少录几桌按个数折算。",
+      "text": "谁几点下班，谁替谁接货，拼起来就是一张跨区换班表。送药的线还缺这个。我一掀帘子，他们就闭嘴了。你端酒进去，谁会多看一眼？",
       "next": "cole4_list4"
     },
     "cole4_list4": {
       "speaker": "cole",
       "emotion": "补刀",
-      "text": "干完这单，新走私线就彻底搭通。往后每天打烊，按你录回来的线路数，固定给你分账——每天十二到二十四块，比你一杯杯摇伏特加来得痛快。",
+      "text": "送酒时，把拾音片贴到桌沿底下。录音留在你手里。今晚打烊交给我，四桌齐了当场付一百七十块。少几桌，按桌算。",
+      "next": "cole4_cut"
+    },
+    "cole4_cut": {
+      "speaker": "cole",
+      "text": "你交回来几桌，我就按几桌给你分。从明天起，每晚十二到二十四块。只要这条线在跑，你就有份。",
       "next": "cole4_mon_branch"
     },
     "cole4_mon_branch": {
@@ -969,7 +1026,7 @@
     "cole4_mon": {
       "speaker": "cole",
       "emotion": "嗤笑",
-      "text": "听说保卫局把监控插进你收银机了？放心，这笔钱不走你的破终端，全走暗账和现钞，他们查一辈子账本也查不出半个字。",
+      "text": "我知道一局盯着你的收银机。酒单上就几杯酒，账上多出这么一笔，他们肯定会标红。那笔钱值不值得，你自己掂量。",
       "next": "cole4_choice"
     },
     "cole4_choice": {
@@ -993,14 +1050,15 @@
         },
         {
           "text": "把金属片推回去，这活不接",
-          "next": "cole4_refuse_branch"
+          "next": "cole4_refuse_branch",
+          "preview_branch": true
         }
       ]
     },
     "cole4_b_react": {
       "speaker": "cole",
       "emotion": "满脸不屑",
-      "text": "五角大楼那帮看门狗，整天抱着几根破管子怕出事，生怕联委找他们麻烦。兰利的活轮不到防务口指手画脚。钱照给，分账照算——你接还是不接？",
+      "text": "霍尔？他要每只箱子都有人签字。等他那张单子批下来，井下早换了三班人了。我们中情局等不起。你接不接？",
       "options": [
         {
           "text": "收下四枚拾音片，接了这单",
@@ -1014,14 +1072,15 @@
         },
         {
           "text": "把金属片推回去，这活不接",
-          "next": "cole4_refuse_branch"
+          "next": "cole4_refuse_branch",
+          "preview_branch": true
         }
       ]
     },
     "cole4_accept": {
       "speaker": "cole",
       "emotion": "满意",
-      "text": "利索。记得别把酒调砸了——让人掀了，东西露出来咱俩都麻烦。",
+      "text": "利索。酒端稳了。客人要是把托盘推回来，桌沿底下的东西可就藏不住了。",
       "next": "cole4_order"
     },
     "cole4_refuse_branch": {
@@ -1040,7 +1099,7 @@
     "cole4_refuse_partner": {
       "speaker": "cole",
       "emotion": "脸色沉下来",
-      "text": "证你拿着，活你不干？行，这笔账我记下了。",
+      "text": "证你拿了，活你不干？（他把四枚拾音片一一收回去。）行，我记住了。",
       "relationship": {
         "cole": -20
       },
@@ -1052,7 +1111,7 @@
     "cole4_refuse_plain": {
       "speaker": "cole",
       "emotion": "耸肩",
-      "text": "行，守着你这破吧台慢慢攒房租吧。",
+      "text": "（他把杯垫底下的东西收回内袋。）行，给我倒酒吧。",
       "relationship": {
         "cole": -10
       },
@@ -1086,18 +1145,41 @@
     "cole4_ok": {
       "speaker": "cole",
       "emotion": "急躁",
-      "text": "手稳，今晚等你好消息。",
-      "next": "cole4_leave"
+      "text": "（端起来尝了一口。）这杯倒是稳。",
+      "next": "cole4_goodbye"
     },
     "cole4_bad": {
       "speaker": "cole",
       "emotion": "急躁",
-      "text": "别紧张成这样。",
+      "text": "……我赶时间，不用重调了。",
+      "next": "cole4_goodbye"
+    },
+    "cole4_goodbye": {
+      "branch": [
+        {
+          "requires": {
+            "cole_bugs": true
+          },
+          "next": "cole4_wait"
+        },
+        {
+          "next": "cole4_walk"
+        }
+      ]
+    },
+    "cole4_wait": {
+      "speaker": "cole",
+      "text": "打烊把录音转给我。钱跟着就到。",
+      "next": "cole4_leave"
+    },
+    "cole4_walk": {
+      "speaker": "cole",
+      "text": "（他把杯垫翻了个面。）今晚咱们就谈过这杯酒。",
       "next": "cole4_leave"
     },
     "cole4_leave": {
       "speaker": "旁白",
-      "text": "科尔仰头喝完半杯，抓起名单快步出门。刚合上门，墙上的卡座呼叫板接连闪了起来。",
+      "text": "他抓起名单出了门。门帘还没垂稳，墙上的卡座呼叫板就接连亮了四盏灯。",
       "next": "b1_4_order"
     },
     "b1_4_order": {
@@ -1145,7 +1227,7 @@
     },
     "b1_4_exposed": {
       "speaker": "旁白",
-      "text": "他猛地一推托盘，杯底粘着的米粒金属片直接磕在桌沿滑了出来。帘子后头冷笑一声：「怪不得酒不对味，敢情在这儿动歪心思？滚出去，一分没有！」",
+      "text": "托盘被推回来，桌沿下的金属片掉进他手心。他攥紧拳头。「怪不得酒不对味。东西我收了。滚出去！」",
       "next": "b2_4_order"
     },
     "b2_4_order": {
@@ -1194,7 +1276,7 @@
     },
     "b2_4_exposed": {
       "speaker": "旁白",
-      "text": "他翻手把托盘一掀，桌底那枚哑光金属片顺势掉在盘沿上。他眼神瞬间冷透：「胆子真肥，连东区管网值班的都敢装这玩意儿？滚！」",
+      "text": "他翻手一掀，桌底那枚金属片滑到盘沿。他用手套捏走了它。「连管网值班的都敢听？滚！」",
       "next": "b3_4_order"
     },
     "b3_4_order": {
@@ -1242,7 +1324,7 @@
     },
     "b3_4_exposed": {
       "speaker": "旁白",
-      "text": "他一巴掌把杯盘推出来，粘在边沿的拾音片当啷滚落桌面。帘子猛地拉开半截，他盯着我冷笑：「这酒钱留着买药吧。」",
+      "text": "他一巴掌把杯盘推出来，拾音片当啷滚落桌面。他捡起来，塞进胸袋。「这酒钱留着买药吧。」",
       "next": "b4_4_order"
     },
     "b4_4_order": {
@@ -1290,7 +1372,7 @@
     },
     "b4_4_exposed": {
       "speaker": "旁白",
-      "text": "他一把将托盘推回帘外，托盘底的拾音片应声弹落。里头声音发寒：「等着收联合调查处的传票吧。」",
+      "text": "他推开托盘，从桌沿揭下拾音片，夹进了自己的文件袋。「等着收联合调查处的传票吧。」",
       "next": "d04_day_end"
     },
     "d04_day_end": {
@@ -1299,27 +1381,130 @@
       "speaker": "旁白",
       "text": "最后一位卡座客离开，卷闸门缓缓压下。今晚屋里人来人往，留下的却不只是酒渍。",
       "next": "radio_1",
-      "skip_next": "d04_camp"
+      "skip_next": "d04_coda"
     },
     "radio_1": {
       "speaker": "电台",
       "text": "【美苏联合设施委员会公报】东西区基础设施对等巡检与商铺偿付审定已于今日启动，请各舱段持证商户配合查验。",
-      "next": "radio_2"
+      "next": "radio_crew"
+    },
+    "radio_crew": {
+      "branch": [
+        {
+          "requires": {
+            "mateo_absence_known": true
+          },
+          "next": "radio_shortstaffed"
+        },
+        {
+          "next": "radio_2"
+        }
+      ]
+    },
+    "radio_shortstaffed": {
+      "speaker": "电台",
+      "text": "【西区防务后勤通告】外环三号散热管网停工六小时后已恢复运行。临时顶班技师请在原岗位待命，直至收到换班通知。",
+      "next": "radio_3"
     },
     "radio_2": {
       "speaker": "电台",
-      "text": "【西区防务后勤通告】外环三号散热管网已完成临时调班抢修。重申：严禁任何非授权部门私自调离或接触挂号一线技师。",
+      "text": "【西区防务后勤通告】外环三号散热管网已完成例行检修。下一班技师请按原排班表到岗。",
       "next": "radio_3"
     },
     "radio_3": {
       "speaker": "电台",
       "text": "【极地站调度频道】本周期深层矿区与协和城补给车队准点发车，各中转站请按规章闭口作业。",
+      "next": "d04_coda"
+    },
+    "d04_coda": {
+      "branch": [
+        {
+          "requires": {
+            "kgb_hotline_evidence": true
+          },
+          "next": "d04_coda_evidence"
+        },
+        {
+          "requires": {
+            "kgb_hotline_called": true
+          },
+          "next": "d04_coda_call"
+        },
+        {
+          "requires": {
+            "dia_affiliated": true
+          },
+          "next": "d04_coda_hall"
+        },
+        {
+          "requires": {
+            "d4_night_resolved": true
+          },
+          "next": "d04_coda_cole"
+        },
+        {
+          "requires": {
+            "cole_flaked_d4": true
+          },
+          "next": "d04_coda_empty"
+        },
+        {
+          "requires": {
+            "cole_bugs": true
+          },
+          "next": "d04_coda_keep"
+        },
+        {
+          "next": "d04_coda_quiet"
+        }
+      ]
+    },
+    "d04_coda_evidence": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "回执从收银机里一点点吐出来。拾音片的数目印得很清楚。下面一栏是交件人姓名，我把那行空白朝里折了折。",
+      "next": "d04_camp"
+    },
+    "d04_coda_call": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "值班员把我说的话复述了一遍。听见「科尔」两个字从收银机里传出来，我才发觉，今晚轮到我报别人的名字了。",
+      "next": "d04_camp"
+    },
+    "d04_coda_hall": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "录音发走了。西区防务后勤的表格跟着传了回来。第一栏，真实姓名。光标闪了好一会儿。",
+      "next": "d04_camp"
+    },
+    "d04_coda_cole": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "录音刚发走，钱就到了。收银机催我给这笔收入选个品名。我把酒谱从头翻到尾，没挑出一杯来。",
+      "next": "d04_camp"
+    },
+    "d04_coda_empty": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "说好传录音的钟点到了。杯垫让我翻过来，又翻回去。科尔那头，一个字也没收到。",
+      "next": "d04_camp"
+    },
+    "d04_coda_keep": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "我只听到开头那声碰杯，就按了暂停。收件人有两个。我一个也没选。",
+      "next": "d04_camp"
+    },
+    "d04_coda_quiet": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "擦到最后一张桌子，我顺手摸了一遍桌沿底下。干干净净。我把椅子推回原位，替下一班客人拉好了帘子。",
       "next": "d04_camp"
     },
     "d04_camp": {
       "speaker": "我",
       "kind": "thought",
-      "text": "（我拉下卷闸门，把今晚的事在脑子里过了一遍。）\n\n第四日结束。当前试玩内容到此为止；此后的剧情尚未制作。可以保存进度。",
+      "text": "（我关掉吧台的灯。换气扇的轴承还在咔咔响。）\n\n第四日结束。当前试玩到此为止，可以保存进度。",
       "type": "demo_end"
     }
   }

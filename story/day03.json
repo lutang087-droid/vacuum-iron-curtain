@@ -515,7 +515,7 @@
     "cole3_open": {
       "place": "下层·底舱酒吧",
       "speaker": "旁白",
-      "text": "门禁灯轻响，科尔照旧穿着那身笔挺的西区剪裁夹克，靴底一尘不染。他坐上吧台，先往卡座那边扫了一眼。",
+      "text": "科尔坐回昨天的高脚凳。我从二号卡座回来，他的视线跟着托盘，一直跟到水槽边。",
       "next": "cole3_second_branch"
     },
     "cole3_second_branch": {
@@ -535,28 +535,34 @@
     "cole3_second": {
       "speaker": "cole",
       "emotion": "随意",
-      "text": "顺口告诉你一声，西区下井那条野路子昨晚断了，保不保人都没意义。要是现在想通了，把渠道讲讲，二十块照算。",
+      "text": "昨晚送药的那条路断了。人能换，交班的钟点可没改。那天你看见护工抱着箱子进来，离换班还差多久？二十块。",
       "options": [
         {
-          "text": "把米拉和保温箱的细节交给他",
+          "text": "交代米拉箱底的井口交接单，以及她提过的那二十分钟",
           "cash": 20,
           "trust": {
             "cole": 20,
             "mira": -25
           },
           "set_flags": {
-            "sold_mira_to_cole": true
+            "sold_mira_to_cole": true,
+            "mira_sold_late": true
           },
-          "next": "cole3_talk"
+          "next": "cole3_late_sale"
         },
         {
-          "text": "还是那句话，没留意",
+          "text": "把托盘往里推了推，说自己没看钟",
           "relationship": {
             "cole": 5
           },
           "next": "cole3_talk"
         }
       ]
+    },
+    "cole3_late_sale": {
+      "speaker": "cole",
+      "text": "西区井口。换班前二十分钟。（他在托盘里搁下两张钞票。）你记性挺好。",
+      "next": "cole3_talk"
     },
     "cole3_talk": {
       "branch": [
@@ -580,24 +586,27 @@
     "cole3_reveal1": {
       "speaker": "cole",
       "emotion": "压低声音",
-      "text": "不绕弯子了。我不是什么管线承包商。",
+      "text": "我给你交个底。补给承包商是块招牌。我替中情局办事。",
       "next": "cole3_reveal2"
     },
     "cole3_reveal2": {
       "speaker": "cole",
       "emotion": "平淡",
-      "text": "往下送货的线不会断，只是以后不给底下散户干了——我们部门打算自己开条受控的渠道，底舱缺个嘴严的中转站。",
+      "text": "底下缺药，整箱的货还在等人签字。谁摸得准哪一班肯接手，谁就能把药送下去。我们要自己管这条线。",
       "next": "cole3_reveal3"
     },
     "cole3_reveal3": {
       "speaker": "旁白",
-      "text": "他从内袋摸出一张没插芯片的深蓝色证件壳，按在吧台上。",
-      "next": "cole3_reveal4"
+      "text": "他从夹克内袋摸出一本深蓝色的证件，正好盖住吧台上那张刚送完的卡座单。",
+      "next": "cole3_reveal4",
+      "set_flags": {
+        "cole_cert_offered": true
+      }
     },
     "cole3_reveal4": {
       "speaker": "cole",
       "emotion": "微笑",
-      "text": "机构特批的假身份证书，带独立加密账户。以后收上来的黑货，不想自己担风险，直接把供货人连货上报进这个通道，钱直接打进你账上。",
+      "text": "你替我留意来路，我替你过街口那台扫描仪。蓝皮证是假的，附带的账户能收真钱。有人兜售拆下来的零件，记住人和货，没买也能报给我。",
       "next": "cole3_cert_branch"
     },
     "cole3_cert_branch": {
@@ -615,7 +624,7 @@
     },
     "cole3_free": {
       "speaker": "cole",
-      "text": "你递过投名状了，这张证算机构配的，直接上岗。",
+      "text": "那只箱子的消息抵了办证费。证你拿走，往后这儿就是我们的中转站。",
       "options": [
         {
           "text": "收下假身份证书，成为合伙人",
@@ -639,7 +648,7 @@
     },
     "cole3_paid": {
       "speaker": "cole",
-      "text": "你嘴够严，适合干我们这个。不过，证的打点费得你自己出——三十块。",
+      "text": "我打听了半天，也没从你这儿买到那只箱子的消息。好。中转站就得找嘴严的人看。只是办证的三十块，得你自己掏。",
       "options": [
         {
           "text": "掏 30 块买下假身份证书，成为合伙人",
@@ -668,7 +677,7 @@
     "cole3_cold": {
       "speaker": "cole",
       "emotion": "冷淡",
-      "text": "看来你这铺子也就做做散客生意。",
+      "text": "（收回视线。）这儿连送酒都不用掀帘子。挺好。给我也倒一杯吧。",
       "next": "cole3_order"
     },
     "cole3_order": {
@@ -710,7 +719,7 @@
     "cole3_bad": {
       "speaker": "cole",
       "emotion": "冷淡",
-      "text": "退步了。",
+      "text": "……我记得要的是气水。",
       "next": "cole3_leave"
     },
     "cole3_leave": {
