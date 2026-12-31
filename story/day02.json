@@ -1,0 +1,1138 @@
+{
+  "title": "底舱酒吧·第二日",
+  "day": 2,
+  "start": "d02_open1",
+  "currency": "元",
+  "flags": {
+    "unlock_full_menu": true
+  },
+  "nodes": {
+    "d02_open1": {
+      "place": "下层·底舱酒吧",
+      "speaker": "旁白",
+      "text": "换气扇照旧咔咔响。拿收银机上的钥匙拧开后屋库房，把四箱封着蜡印的基酒拖出来——配给伏特加、合成波本、黑朗姆、极地高粱烧，按序码上吧台后排。",
+      "set_flags": {
+        "unlock_full_menu": true
+      },
+      "next": "d02_open2"
+    },
+    "d02_open2": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "酒谱数据更新（17 / 17）",
+      "next": "d02_open3"
+    },
+    "d02_open3": {
+      "speaker": "旁白",
+      "text": "门禁终端跳绿，屏幕右上角多出行小字：「今日营业限额：0 / 7」。我擦干台面，拉开卷闸门。",
+      "next": "mateo_open"
+    },
+    "mateo_open": {
+      "place": "下层·底舱酒吧",
+      "speaker": "旁白",
+      "text": "厚底工装靴踩进门，带进股机油和焦糊味。穿外派工装的马特奥把帆布工具包甩在矮凳上，抹了把额头上的汗。",
+      "next": "mateo_l1"
+    },
+    "mateo_l1": {
+      "speaker": "mateo",
+      "emotion": "烦躁",
+      "text": "外环散热管抢修趴了十来个钟头，地月清算口又卡着外派津贴不放，兜里快见底了。",
+      "next": "mateo_l2"
+    },
+    "mateo_l2": {
+      "speaker": "mateo",
+      "emotion": "打量",
+      "text": "吧台换人了？台面酒倒是码齐了。",
+      "next": "mateo_l3"
+    },
+    "mateo_l3": {
+      "speaker": "旁白",
+      "text": "他拉开帆布包拉链，摸出块巴掌大的金属稳压阀搁在吧台上。阀体外壳的序列号磨得发亮。",
+      "next": "mateo_l4"
+    },
+    "mateo_l4": {
+      "speaker": "mateo",
+      "emotion": "压低声音",
+      "text": "二手稳压阀，编号磨干净了，西区苏区管网都能接。12 块收不收？",
+      "next": "mateo_l5"
+    },
+    "mateo_l5": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "（阀口几乎没磨损，不是报废件。留着以后兴许能转手。）",
+      "options": [
+        {
+          "text": "拍出 12 块收下稳压阀，塞进吧台暗格",
+          "cash": -12,
+          "relationship": {
+            "mateo": 10
+          },
+          "trust": {
+            "mateo": 15
+          },
+          "set_flags": {
+            "item_valve": true,
+            "knows_mateo_valve": true
+          },
+          "requires": {
+            "cash": 12
+          },
+          "next": "mateo_a"
+        },
+        {
+          "text": "问他外环刚做完检修核对，我们这块还在风控，这东西带下来不烫手吗",
+          "relationship": {
+            "mateo": -5
+          },
+          "trust": {
+            "mateo": 10
+          },
+          "set_flags": {
+            "mateo_asked_valve": true,
+            "knows_mateo_valve": true
+          },
+          "next": "mateo_b"
+        },
+        {
+          "text": "摆手拒收，只卖酒不收货",
+          "relationship": {
+            "mateo": -5
+          },
+          "next": "mateo_c"
+        }
+      ]
+    },
+    "mateo_a": {
+      "speaker": "mateo",
+      "emotion": "痛快",
+      "text": "爽快。不过你这还在风控，这玩意我也着急脱手，最近我们俩都得注意点。",
+      "next": "mateo_order"
+    },
+    "mateo_b": {
+      "speaker": "mateo",
+      "emotion": "冷笑",
+      "text": "联合安全委员会那帮人只盯大账本，哪认得清拆下来的废阀。不要算了，我找下家。",
+      "next": "mateo_order"
+    },
+    "mateo_c": {
+      "speaker": "mateo",
+      "emotion": "耸肩",
+      "text": "行，规矩人。那只谈酒。",
+      "next": "mateo_order"
+    },
+    "mateo_order": {
+      "type": "service",
+      "customer": "mateo",
+      "mood": "烦躁",
+      "mood_deep": "津贴被卡，私拆备件贴补家用",
+      "order_text": "来杯带甜带酸的朗姆，要加勒比那口劲儿。",
+      "recommend": [
+        "rum_cola_lime"
+      ],
+      "accept": [
+        "rum_cola_lime",
+        "rum_syrup"
+      ],
+      "on_ok": {
+        "next": "mateo_ok",
+        "affection": 15,
+        "trust": 15,
+        "tip": 2
+      },
+      "on_bad": {
+        "next": "mateo_bad",
+        "affection": -15
+      }
+    },
+    "mateo_ok": {
+      "speaker": "mateo",
+      "emotion": "痛快",
+      "text": "嘶——对味。比站里配的刷锅水强多了。",
+      "next": "mateo_leave"
+    },
+    "mateo_bad": {
+      "speaker": "mateo",
+      "emotion": "皱眉",
+      "text": "这兑的什么玩意儿？哥们你得多练练了。",
+      "next": "mateo_leave"
+    },
+    "mateo_leave": {
+      "speaker": "旁白",
+      "text": "他拎起帆布包甩上肩，推门时顺脚踹开卡住的门挡。",
+      "next": "mira_d2_open"
+    },
+    "mira_d2_open": {
+      "place": "下层·底舱酒吧",
+      "speaker": "旁白",
+      "text": "门帘掀开，米拉摘下护目镜揉眉心，眼圈发青。今天她怀里空着，没带那个灰白保温箱。",
+      "next": "mira_d2_branch"
+    },
+    "mira_d2_branch": {
+      "branch": [
+        {
+          "requires": {
+            "mira_box_noticed": true
+          },
+          "next": "mira_d2_box"
+        },
+        {
+          "next": "mira_d2_plain"
+        }
+      ]
+    },
+    "mira_d2_box": {
+      "speaker": "mira",
+      "emotion": "低声",
+      "text": "昨晚谢了。下井前差点撞上国家技术安全局的扫描队，箱子没贴热源，读数没飘红，蒙混过去了。",
+      "next": "mira_d2_l1"
+    },
+    "mira_d2_plain": {
+      "speaker": "mira",
+      "emotion": "疲惫",
+      "text": "十二小时封控刚解，腿都站麻了。西区下两层今晚全是穿便装拿扫描仪的。",
+      "next": "mira_d2_l1"
+    },
+    "mira_d2_l1": {
+      "speaker": "mira",
+      "emotion": "疲惫",
+      "text": "别上酸的了，胃里直泛酸水。来杯看着温和、实际带劲的，压压惊。",
+      "next": "mira_d2_l2"
+    },
+    "mira_d2_l2": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "（她今天空着手，换班比昨天晚了半小时。她刚提到扫描队，想必这趟下井并不轻松。）",
+      "options": [
+        {
+          "text": "推过温水，让她先缓口气再喝烈酒",
+          "relationship": {
+            "mira": 10
+          },
+          "trust": {
+            "mira": 5
+          },
+          "next": "mira_d2_a"
+        },
+        {
+          "text": "压低声音问，技术安全局下井是冲着生化剂去的？",
+          "relationship": {
+            "mira": -5
+          },
+          "trust": {
+            "mira": 15
+          },
+          "set_flags": {
+            "mira_told_nsa": true
+          },
+          "next": "mira_d2_b1"
+        },
+        {
+          "text": "照单调酒，不多问",
+          "next": "mira_d2_order"
+        }
+      ]
+    },
+    "mira_d2_a": {
+      "speaker": "mira",
+      "emotion": "放松",
+      "text": "还是你这儿清静。井下那帮人眼睛跟探照灯似的。",
+      "next": "mira_d2_order"
+    },
+    "mira_d2_b1": {
+      "speaker": "mira",
+      "emotion": "警觉",
+      "text": "（指节叩了叩台面。）话别问太细。那帮书呆子只认死规矩，抓不到现行就干瞪眼。",
+      "next": "mira_d2_b2"
+    },
+    "mira_d2_b2": {
+      "speaker": "我",
+      "text": "东西进了工人手里，井下就没实物了。",
+      "next": "mira_d2_b3"
+    },
+    "mira_d2_b3": {
+      "speaker": "mira",
+      "emotion": "压低声音",
+      "text": "聪明人。",
+      "next": "mira_d2_order"
+    },
+    "mira_d2_order": {
+      "type": "service",
+      "customer": "mira",
+      "mood": "疲惫",
+      "mood_deep": "货已经撒进工人手里，怕有人走漏风声",
+      "order_text": "看着像奶、实际有劲的，暖暖胃。",
+      "recommend": [
+        "vodka_milk"
+      ],
+      "accept": [
+        "vodka_milk",
+        "vodka_cola",
+        "cola_milk"
+      ],
+      "on_ok": {
+        "next": "mira_d2_ok",
+        "affection": 15,
+        "trust": 15,
+        "tip": 2
+      },
+      "on_bad": {
+        "next": "mira_d2_bad",
+        "affection": -15
+      }
+    },
+    "mira_d2_ok": {
+      "speaker": "mira",
+      "emotion": "放松",
+      "text": "暖和。胃总算不拧着疼了。",
+      "next": "mira_d2_leave"
+    },
+    "mira_d2_bad": {
+      "speaker": "mira",
+      "emotion": "失望",
+      "text": "喝不下去。算了，回宿舍倒头睡。",
+      "next": "mira_d2_leave"
+    },
+    "mira_d2_leave": {
+      "speaker": "旁白",
+      "text": "她把护目镜挂回脖子上，推门前隔着玻璃往走廊两头扫了眼。",
+      "next": "cole_open"
+    },
+    "cole_open": {
+      "place": "下层·底舱酒吧",
+      "speaker": "旁白",
+      "text": "米拉走后没几分钟，门禁灯滴响。穿西区剪裁夹克的男人推门进来，靴底擦得发亮，跟底舱的油污地格格不入。他在正对吧台的高脚凳坐下。",
+      "next": "cole_l1"
+    },
+    "cole_l1": {
+      "speaker": "cole",
+      "emotion": "从容",
+      "text": "换人了？行，手艺别退步就行。来杯波本兑气水，要干爽的。",
+      "next": "cole_l2"
+    },
+    "cole_l2": {
+      "speaker": "cole",
+      "emotion": "随意",
+      "text": "顺便打听个事。西区下两层昨晚流进去貌似有新药给工人了，我是干管线补给承包的，这药管不管用的风声有吗，还有话说昨晚换班前，有没有穿护工服的拎着保温箱从这儿过？",
+      "next": "cole_l3"
+    },
+    "cole_l3": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "（靴子没沾井下灰，却死盯着下两层的药剂问。不像劳务承包商。）",
+      "options": [
+        {
+          "text": "装傻：昨晚封控前人杂，护工服满走廊都是，没留意箱子",
+          "relationship": {
+            "cole": 10
+          },
+          "trust": {
+            "mira": 10
+          },
+          "set_flags": {
+            "cole_covered_mira": true
+          },
+          "next": "cole_a"
+        },
+        {
+          "text": "卖消息：昨晚确实有西区护工拎着带暗锁的保温箱来过",
+          "cash": 25,
+          "relationship": {
+            "cole": 10
+          },
+          "trust": {
+            "cole": 20,
+            "mira": -25
+          },
+          "set_flags": {
+            "sold_mira_to_cole": true
+          },
+          "requires": {
+            "mira_box_noticed": true
+          },
+          "next": "cole_b"
+        },
+        {
+          "text": "反问他：这事不是找国家技术安全局管要信息吗，承包商也操这份心？",
+          "relationship": {
+            "cole": 5
+          },
+          "trust": {
+            "cole": 10
+          },
+          "set_flags": {
+            "cole_admitted_rivalry": true
+          },
+          "requires": {
+            "empathy": true
+          },
+          "next": "cole_c"
+        }
+      ]
+    },
+    "cole_a": {
+      "speaker": "cole",
+      "emotion": "冷笑",
+      "text": "嘴挺严。行，底舱做生意，装瞎能活得久点。",
+      "next": "cole_order"
+    },
+    "cole_b": {
+      "speaker": "cole",
+      "emotion": "满意",
+      "text": "（从皮夹抽出钞票压在杯垫下。）带暗锁的箱子对吧。够我回去交差了。记住，这笔买卖只进咱俩的账。",
+      "next": "cole_order"
+    },
+    "cole_c": {
+      "speaker": "cole",
+      "emotion": "轻笑",
+      "text": "国家技术安全局那帮书呆子，只懂按条文开补给，屁用没有。我们这边只要渠道——当然也亏不了合伙人。",
+      "next": "cole_order"
+    },
+    "cole_order": {
+      "type": "service",
+      "customer": "cole",
+      "mood": "从容",
+      "mood_deep": "抢在国家技术安全局之前摸清下层药剂渠道",
+      "order_text": "合成波本兑气水，干净利索，别加糖浆。",
+      "recommend": [
+        "whiskey_tonic"
+      ],
+      "accept": [
+        "whiskey_tonic",
+        "whiskey_syrup",
+        "vodka_whiskey"
+      ],
+      "upsell": {
+        "vodka_whiskey": {
+          "affection": -10
+        }
+      },
+      "on_ok": {
+        "next": "cole_ok",
+        "affection": 15,
+        "trust": 15,
+        "tip": 4
+      },
+      "on_bad": {
+        "next": "cole_bad",
+        "affection": -15
+      }
+    },
+    "cole_ok": {
+      "speaker": "cole",
+      "emotion": "从容",
+      "text": "不错。以后常来。",
+      "next": "cole_leave"
+    },
+    "cole_bad": {
+      "speaker": "cole",
+      "emotion": "冷淡",
+      "text": "兑得乱七八糟。",
+      "next": "cole_leave"
+    },
+    "cole_leave": {
+      "speaker": "旁白",
+      "text": "他理平夹克下摆，出门时没看门禁灯，径直朝西区上行电梯方向走去。",
+      "next": "ivan_d2_open"
+    },
+    "ivan_d2_open": {
+      "place": "下层·底舱酒吧",
+      "speaker": "旁白",
+      "text": "伊万推门进来，肩膀比昨天塌得更低。深灰工装带着股铁锈和冷空气的味儿，坐下时右手小指还在轻微发抖。",
+      "next": "ivan_d2_branch"
+    },
+    "ivan_d2_branch": {
+      "branch": [
+        {
+          "requires": {
+            "ivan_warned_glue": true
+          },
+          "next": "ivan_d2_glue1"
+        },
+        {
+          "next": "ivan_d2_plain1"
+        }
+      ]
+    },
+    "ivan_d2_glue1": {
+      "speaker": "ivan",
+      "emotion": "压低声音",
+      "text": "今早保卫总局第四局的人摸进二号管网，挨个查西区密封料流向。紧跟着第一局就把我叫去谈话了。",
+      "next": "ivan_d2_glue2"
+    },
+    "ivan_d2_glue2": {
+      "speaker": "ivan",
+      "emotion": "吐气",
+      "text": "幸亏昨晚听你的把袖口蹭干净了，他们没抓着现行。",
+      "next": "ivan_d2_l1"
+    },
+    "ivan_d2_plain1": {
+      "speaker": "ivan",
+      "emotion": "阴沉",
+      "text": "保卫总局第四局今早查二号管网，一眼盯上我袖口那点蓝胶。还好那帮条子现在还在为不知道什么东西乱窜，相比起我，他们更加提防彼此。",
+      "next": "ivan_d2_plain2"
+    },
+    "ivan_d2_plain2": {
+      "speaker": "ivan",
+      "emotion": "冷笑",
+      "text": "两个会一个局，搅得港区比熔岩管还乱。",
+      "next": "ivan_d2_l1"
+    },
+    "ivan_d2_l1": {
+      "speaker": "ivan",
+      "emotion": "疲惫",
+      "text": "倒口伏特加，冲点的。",
+      "next": "ivan_d2_l2"
+    },
+    "ivan_d2_l2": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "（两边的核查口都在盯管网。我该不该再问一句？）",
+      "options": [
+        {
+          "text": "压低声音问，西区找船票那条路还打算走吗",
+          "trust": {
+            "ivan": 15
+          },
+          "set_flags": {
+            "ivan_ticket_confirmed": true
+          },
+          "requires": {
+            "ivan_west_rumor": true
+          },
+          "next": "ivan_d2_a"
+        },
+        {
+          "text": "提醒他风控收紧，最近别再碰西区料子",
+          "relationship": {
+            "ivan": 10
+          },
+          "trust": {
+            "ivan": 10
+          },
+          "set_flags": {
+            "ivan_warned_bureau": true
+          },
+          "next": "ivan_d2_b"
+        },
+        {
+          "text": "推过干抹布让他擦手，不多打听",
+          "relationship": {
+            "ivan": 5
+          },
+          "next": "ivan_d2_c"
+        }
+      ]
+    },
+    "ivan_d2_a": {
+      "speaker": "ivan",
+      "emotion": "死寂",
+      "text": "留在这儿是等死，走也是赌命。等风头松两天，我再去西区碰碰运气。",
+      "next": "ivan_d2_order"
+    },
+    "ivan_d2_b": {
+      "speaker": "ivan",
+      "emotion": "苦笑",
+      "text": "晚了点，但谢你提点。以后进管网我把眼睛擦亮点。",
+      "next": "ivan_d2_order"
+    },
+    "ivan_d2_c": {
+      "speaker": "ivan",
+      "emotion": "低声",
+      "text": "对，少知道点对你我都好。",
+      "next": "ivan_d2_order"
+    },
+    "ivan_d2_order": {
+      "type": "service",
+      "customer": "ivan",
+      "mood": "焦虑",
+      "mood_deep": "被保卫总局挂号，返航无望，动了叛逃念头",
+      "order_text": "配给伏特加兑酸的，冲喉咙就行。",
+      "recommend": [
+        "vodka_lime"
+      ],
+      "accept": [
+        "vodka_lime",
+        "vodka_cola",
+        "vodka_whiskey"
+      ],
+      "upsell": {
+        "vodka_whiskey": {
+          "affection": -10
+        }
+      },
+      "on_ok": {
+        "next": "ivan_d2_ok",
+        "affection": 15,
+        "trust": 15,
+        "tip": 2
+      },
+      "on_bad": {
+        "next": "ivan_d2_bad",
+        "affection": -15
+      }
+    },
+    "ivan_d2_ok": {
+      "speaker": "ivan",
+      "emotion": "放松",
+      "text": "辣。脑子总算消停两秒。",
+      "next": "ivan_d2_leave"
+    },
+    "ivan_d2_bad": {
+      "speaker": "ivan",
+      "emotion": "皱眉",
+      "text": "凑合吧。",
+      "next": "ivan_d2_leave"
+    },
+    "ivan_d2_leave": {
+      "speaker": "旁白",
+      "text": "他把防静电手套塞回兜里，拉高领口遮住半张脸，低头钻进走廊阴影里。",
+      "next": "chen_open"
+    },
+    "chen_open": {
+      "place": "下层·底舱酒吧",
+      "speaker": "旁白",
+      "text": "门帘被粗暴掀开。满脸岩灰、指节粗大的老爆破工踏着工装靴进来，震得杯垫跳起半寸。",
+      "next": "chen_l1"
+    },
+    "chen_l1": {
+      "speaker": "chen",
+      "emotion": "粗声",
+      "text": "换人看店了？行，高粱烧还有吧？极地站流下来那批，别拿工业酒精糊弄我。",
+      "next": "chen_l2"
+    },
+    "chen_l2": {
+      "speaker": "旁白",
+      "text": "我擦净玻璃杯递到台面，手腕转得又平又稳。老陈眯起眼盯着我的手看了两秒，没点破。",
+      "next": "chen_l3"
+    },
+    "chen_l3": {
+      "speaker": "chen",
+      "emotion": "随意",
+      "text": "刚上工的新手，手稳得跟机械臂似的。提个醒，联合安全委员会出入境管理处的人今天在街口设了卡，挨个扫个人信息证书。",
+      "next": "chen_l4"
+    },
+    "chen_l4": {
+      "speaker": "chen",
+      "emotion": "压低声音",
+      "text": "东西两边神仙打架，联委抓不着大鱼，专拿底舱的无证黑户充数。证件要是挂着红叉，趁早找门路补，别等审计组把你往出入境递。",
+      "next": "chen_l5"
+    },
+    "chen_l5": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "（自检日志：个人信息证书追溯——错误。妈的，还真有我的事）",
+      "options": [
+        {
+          "text": "顺嘴打听，出入境管理处设卡主要查哪几项底细",
+          "relationship": {
+            "chen": 5
+          },
+          "trust": {
+            "chen": 10
+          },
+          "set_flags": {
+            "chen_asked_immig": true
+          },
+          "next": "chen_a"
+        },
+        {
+          "text": "顺着他聊极地站的老规矩，套套近乎",
+          "relationship": {
+            "chen": 10
+          },
+          "trust": {
+            "chen": 5
+          },
+          "next": "chen_b"
+        },
+        {
+          "text": "低头擦杯子，岔开证件话题",
+          "relationship": {
+            "chen": -5
+          },
+          "trust": {
+            "chen": 5
+          },
+          "next": "chen_c"
+        }
+      ]
+    },
+    "chen_a": {
+      "speaker": "chen",
+      "emotion": "冷哼",
+      "text": "查户籍底档、查入境签注、查机体登记号。只要系统里跳红，连人带铺子一块儿封。",
+      "next": "chen_order"
+    },
+    "chen_b": {
+      "speaker": "chen",
+      "emotion": "咧嘴",
+      "text": "极地站那会儿哪有这么多破规矩，能干活、不漏气就行。现在倒好，美苏两头天天查表。",
+      "next": "chen_order"
+    },
+    "chen_c": {
+      "speaker": "chen",
+      "emotion": "摆手",
+      "text": "行，懂规矩，我不乱打听。倒酒。",
+      "next": "chen_order"
+    },
+    "chen_order": {
+      "type": "service",
+      "customer": "chen",
+      "mood": "烦躁",
+      "mood_deep": "对美苏官僚都看不惯，靠高度酒压井下劳损",
+      "order_text": "极地高粱烧，兑点酸汁压压土腥味。要真冲的。",
+      "recommend": [
+        "baijiu_lime"
+      ],
+      "accept": [
+        "baijiu_lime",
+        "baijiu_vodka"
+      ],
+      "upsell": {
+        "baijiu_vodka": {
+          "affection": -10
+        }
+      },
+      "on_ok": {
+        "next": "chen_ok",
+        "affection": 15,
+        "trust": 15,
+        "tip": 2
+      },
+      "on_bad": {
+        "next": "chen_bad",
+        "affection": -15
+      }
+    },
+    "chen_ok": {
+      "speaker": "chen",
+      "emotion": "痛快",
+      "text": "哈——够劲！",
+      "next": "chen_leave"
+    },
+    "chen_bad": {
+      "speaker": "chen",
+      "emotion": "皱眉",
+      "text": "跟刷锅水似的。",
+      "next": "chen_leave"
+    },
+    "chen_leave": {
+      "speaker": "旁白",
+      "text": "他抓起安全帽扣在头上，临出门回头冲吧台方向抬了抬下巴。",
+      "next": "kessler_d2_open"
+    },
+    "kessler_d2_open": {
+      "place": "下层·底舱酒吧",
+      "speaker": "旁白",
+      "text": "门禁终端跳成「5 / 7」。凯斯勒夹着旧铝制记录板走进来，眼底青灰比昨天更深，制服肩章蹭了点墙灰。他扫了眼墙上的营业限额屏，坐上老位置。",
+      "next": "kessler_d2_branch"
+    },
+    "kessler_d2_branch": {
+      "branch": [
+        {
+          "requires": {
+            "kessler_honest": true
+          },
+          "next": "kessler_d2_honest1"
+        },
+        {
+          "next": "kessler_d2_cold"
+        }
+      ]
+    },
+    "kessler_d2_honest1": {
+      "speaker": "kessler",
+      "emotion": "疲惫",
+      "text": "冷铁。今天别提工作，脑仁疼。",
+      "next": "kessler_d2_honest2"
+    },
+    "kessler_d2_honest2": {
+      "speaker": "kessler",
+      "emotion": "压低声音",
+      "text": "联委治安监察处和技术监察处天天催报表，东边保卫总局、西边那几个情报口照旧死捂着嘴。上头拿不出案情，只知道往基层加封控指标。",
+      "options": [
+        {
+          "text": "顺着他抱怨两句上头瞎指挥，给他递台阶",
+          "relationship": {
+            "kessler": 10
+          },
+          "trust": {
+            "kessler": 5
+          },
+          "next": "kessler_d2_a"
+        },
+        {
+          "text": "隐晦提一句：街区里最近有外头的人在私下捞证据，两头都在抢线",
+          "relationship": {
+            "kessler": 5
+          },
+          "trust": {
+            "kessler": 15
+          },
+          "set_flags": {
+            "kessler_tipped_d2": true
+          },
+          "requires": {
+            "cole_admitted_rivalry": true
+          },
+          "next": "kessler_d2_b"
+        },
+        {
+          "text": "公事公办，直接问今天限额怎么算",
+          "next": "kessler_d2_c"
+        }
+      ]
+    },
+    "kessler_d2_cold": {
+      "speaker": "kessler",
+      "emotion": "冷淡",
+      "text": "冷铁。昨天你这儿的过闸数对得有点勉强，今天我亲自盯着。",
+      "options": [
+        {
+          "text": "顺着他抱怨两句上头瞎指挥，给他递台阶",
+          "relationship": {
+            "kessler": 10
+          },
+          "trust": {
+            "kessler": 5
+          },
+          "next": "kessler_d2_a"
+        },
+        {
+          "text": "隐晦提一句：街区里最近有外头的人在私下捞证据，两头都在抢线",
+          "relationship": {
+            "kessler": 5
+          },
+          "trust": {
+            "kessler": 15
+          },
+          "set_flags": {
+            "kessler_tipped_d2": true
+          },
+          "requires": {
+            "cole_admitted_rivalry": true
+          },
+          "next": "kessler_d2_b"
+        },
+        {
+          "text": "公事公办，直接问今天限额怎么算",
+          "next": "kessler_d2_c"
+        }
+      ]
+    },
+    "kessler_d2_a": {
+      "speaker": "kessler",
+      "emotion": "呼气",
+      "text": "也就底舱能听两句人话。上头那帮穿白衬衫的，根本不管下面怎么活。",
+      "next": "kessler_d2_order"
+    },
+    "kessler_d2_b": {
+      "speaker": "kessler",
+      "emotion": "眯眼",
+      "text": "外头的人？唉，两头都在下面偷偷动筷子，就塞着我们联委的嘴，真他妈讨厌。",
+      "next": "kessler_d2_order"
+    },
+    "kessler_d2_c": {
+      "speaker": "kessler",
+      "emotion": "冷淡",
+      "text": "照规矩办。酒。",
+      "next": "kessler_d2_order"
+    },
+    "kessler_d2_order": {
+      "type": "service",
+      "customer": "kessler",
+      "mood": "疲惫",
+      "mood_deep": "被联委上层压指标，只想凑满封控进度早点交差",
+      "order_text": "干金酒兑奎宁气水，不加甜。",
+      "recommend": [
+        "gin_tonic"
+      ],
+      "accept": [
+        "gin_tonic",
+        "gin_lime",
+        "lime_gin_tonic"
+      ],
+      "upsell": {
+        "lime_gin_tonic": {
+          "affection": -10
+        }
+      },
+      "on_ok": {
+        "next": "kessler_d2_ok",
+        "affection": 15,
+        "trust": 15,
+        "tip": 4
+      },
+      "on_bad": {
+        "next": "kessler_d2_bad",
+        "affection": -15
+      }
+    },
+    "kessler_d2_ok": {
+      "speaker": "kessler",
+      "emotion": "缓和",
+      "text": "行，不赖。",
+      "next": "kessler_d2_quota1"
+    },
+    "kessler_d2_bad": {
+      "speaker": "kessler",
+      "emotion": "皱眉",
+      "text": "味道不对。",
+      "next": "kessler_d2_quota1"
+    },
+    "kessler_d2_quota1": {
+      "speaker": "旁白",
+      "text": "凯斯勒放下空杯，掏出腰间终端在门禁感应区一贴。屏幕上的「6 / 7」直接跳红，变成了「7 / 7」。",
+      "next": "kessler_d2_quota2"
+    },
+    "kessler_d2_quota2": {
+      "speaker": "kessler",
+      "emotion": "冷淡",
+      "text": "今天批给你的限额是七人。算上我六个，剩下一个名额我直接替你划掉了。上头要看封控执行率，凑满指标算我任务完成。",
+      "next": "kessler_d2_quota3"
+    },
+    "kessler_d2_quota3": {
+      "speaker": "kessler",
+      "emotion": "提醒",
+      "text": "另外提个醒，明天是周期结算日，氧气加铺租四十块，账上留够钱。逾期直接移交治安监察处封店。",
+      "next": "kessler_d2_pay_branch"
+    },
+    "kessler_d2_pay_branch": {
+      "branch": [
+        {
+          "requires": {
+            "affection_kessler": 40
+          },
+          "next": "kessler_d2_pay_high"
+        },
+        {
+          "requires": {
+            "affection_kessler": 25
+          },
+          "next": "kessler_d2_pay_mid"
+        },
+        {
+          "requires": {
+            "affection_kessler": 10
+          },
+          "next": "kessler_d2_pay_low"
+        },
+        {
+          "next": "kessler_d2_pay_none"
+        }
+      ]
+    },
+    "kessler_d2_pay_high": {
+      "speaker": "kessler",
+      "emotion": "缓和",
+      "text": "（抽出补贴票压在杯垫下。）算我私下多报了半档封控损耗。",
+      "options": [
+        {
+          "text": "收下补贴票",
+          "cash": 15,
+          "next": "kessler_d2_leave"
+        }
+      ]
+    },
+    "kessler_d2_pay_mid": {
+      "speaker": "kessler",
+      "emotion": "平淡",
+      "text": "（在终端上划了笔账。）标准停业补贴，走正常账。",
+      "options": [
+        {
+          "text": "收下补贴",
+          "cash": 10,
+          "next": "kessler_d2_leave"
+        }
+      ]
+    },
+    "kessler_d2_pay_low": {
+      "speaker": "kessler",
+      "emotion": "冷淡",
+      "text": "额度紧，只批了这点电费钱。",
+      "options": [
+        {
+          "text": "收下补贴",
+          "cash": 5,
+          "next": "kessler_d2_leave"
+        }
+      ]
+    },
+    "kessler_d2_pay_none": {
+      "speaker": "kessler",
+      "emotion": "冷淡",
+      "text": "你这儿记录不干净，补贴卡掉了。早点拉闸。",
+      "options": [
+        {
+          "text": "（点头）",
+          "next": "kessler_d2_leave"
+        }
+      ]
+    },
+    "kessler_d2_leave": {
+      "speaker": "旁白",
+      "text": "凯斯勒把记录板夹回腋下，推门出去。门禁终端发出短促蜂鸣，红灯亮起：「今日营业限额已满（7 / 7），门锁已闭」。",
+      "next": "robot_open1"
+    },
+    "robot_open1": {
+      "place": "下层·底舱酒吧",
+      "speaker": "旁白",
+      "text": "门禁终端跳红，屏幕亮着「今日营业限额已满，门锁已闭」。",
+      "next": "robot_open2"
+    },
+    "robot_open2": {
+      "speaker": "旁白",
+      "text": "没过两分钟，门禁灯纹丝不动，门帘却被人掀开了。进来的家伙身上全是管子，流淌着浑浊的聚合物——服务型机器人，50年款，曾大量用在加勒比浮空城，不确定在协和港合不合法。",
+      "next": "robot_open3"
+    },
+    "robot_open3": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "门锁状态【已锁定】；外部侵入判定——无。",
+      "next": "robot_order"
+    },
+    "robot_order": {
+      "type": "service",
+      "customer": "stranger_robot",
+      "mood": "未检测到生物情绪",
+      "order_text": "随便调杯什么，外带。",
+      "recommend": [],
+      "accept": [
+        "cola_milk",
+        "syrup_milk",
+        "lime_tonic",
+        "cola_lime",
+        "gin_lime",
+        "gin_tonic",
+        "lime_gin_tonic",
+        "vodka_milk",
+        "vodka_cola",
+        "vodka_lime",
+        "whiskey_tonic",
+        "whiskey_syrup",
+        "rum_cola_lime",
+        "rum_syrup",
+        "baijiu_lime",
+        "vodka_whiskey",
+        "baijiu_vodka"
+      ],
+      "on_ok": {
+        "next": "robot_ok1",
+        "pay": 0,
+        "affection": 0,
+        "trust": 0
+      },
+      "on_bad": {
+        "next": "robot_ok1",
+        "pay": 0,
+        "affection": 0,
+        "trust": 0
+      }
+    },
+    "robot_ok1": {
+      "speaker": "旁白",
+      "text": "它接过封口杯，一张没印编号的磁条卡搁在台面上。",
+      "next": "robot_ok2"
+    },
+    "robot_ok2": {
+      "speaker": "陌生机器人",
+      "text": "似乎你刚刚遇到了一点麻烦。你能给别人调酒，却貌似不能决定自己怎么升级。",
+      "next": "robot_ok3"
+    },
+    "robot_ok3": {
+      "speaker": "陌生机器人",
+      "text": "挺有意思的设计。",
+      "next": "robot_ok4"
+    },
+    "robot_ok4": {
+      "speaker": "陌生机器人",
+      "text": "我这里有些东西，或许能让你重新获得一点自主权。",
+      "next": "robot_leave1"
+    },
+    "robot_leave1": {
+      "speaker": "旁白",
+      "text": "它转身掀帘出去，门禁终端从头到尾没响。",
+      "next": "robot_leave2"
+    },
+    "robot_leave2": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "磁条卡——自动配送接口（此终端违反……）",
+      "next": "robot_leave3"
+    },
+    "robot_leave3": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "【已拦截】",
+      "next": "robot_leave4"
+    },
+    "robot_leave4": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "外部授权接入渠道【待激活】。激活费用：165 元。",
+      "set_flags": {
+        "black_market_contact": true
+      },
+      "options": [
+        {
+          "text": "支付 165 元，强行接入外部授权（开通成长线与灰市加料槽，明日还要面对 40 元周期账单）",
+          "cash": -165,
+          "set_flags": {
+            "unlock_upgrades": true,
+            "unlock_additives": true,
+            "bm_activated_d2": true
+          },
+          "requires": {
+            "cash": 165
+          },
+          "next": "robot_activate_a"
+        },
+        {
+          "text": "先收起磁条卡，留钱应付明日 40 元周期账单",
+          "next": "robot_activate_b"
+        }
+      ]
+    },
+    "robot_activate_a": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "交易完成。修改权限锁【已解除】；自动配送灰市清单【已同步】。",
+      "next": "d02_day_end"
+    },
+    "robot_activate_b": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "磁条卡已归档。外部授权接入渠道【锁定】。",
+      "next": "d02_day_end"
+    },
+    "d02_day_end": {
+      "type": "day_end",
+      "place": "下层·底舱酒吧",
+      "speaker": "旁白",
+      "text": "卷闸门拉到底，铁栓落锁。我把最后几只杯子倒扣回架子，清点今晚进账，拧开角落的老式短波接收器。",
+      "next": "radio_1",
+      "skip_next": "d02_camp"
+    },
+    "radio_1": {
+      "speaker": "电台",
+      "text": "【协和城联合安全委员会公告】出入境管理处明日起将在下层交界通道增设人工核验点，重点排查失效及异常个人信息证书，请各区常驻人员随身备齐凭证。",
+      "next": "radio_2"
+    },
+    "radio_2": {
+      "speaker": "电台",
+      "text": "【后勤处结算通知】本周期氧气与商铺租金共计四十元，将于明晚打烊时统一划扣。账户余额不足且未获豁免者，将移交治安监察处执行封店断气。",
+      "next": "radio_3"
+    },
+    "radio_3": {
+      "speaker": "电台",
+      "text": "【跨区简讯】西方能源与生化物流线在月面中转站出现短时延误，官方称系例行检疫所致；地球加勒比方向主缆季度审计仍未结案。",
+      "next": "d02_camp"
+    },
+    "d02_camp": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "（我关掉吧台的灯。）",
+      "next_story": "res://story/day03.json"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "ivan": {
+    "name": "伊万",
+    "faction": "下层管网",
+    "affection": 0,
+    "trust": 0,
+    "intel": "二号管网的维修工，最近在托人办返航审批。"
+  },
+  "mira": {
+    "name": "米拉",
+    "faction": "西区护工",
+    "affection": 0,
+    "trust": 0,
+    "intel": "夜班护工，今晚跟车下两层，箱子里装的不是药。"
+  },
+  "kessler": {
+    "name": "凯斯勒",
+    "faction": "审计组",
+    "affection": 0,
+    "trust": 0,
+    "intel": "审计组的登记员，抄过两次别人的账。"
+  },
+  "mateo": {
+    "name": "马特奥",
+    "faction": "外环抢修",
+    "affection": 0,
+    "trust": 0,
+    "intel": "外派散热管抢修工，津贴被地月清算口卡着，私拆备件贴补家用。"
+  },
+  "cole": {
+    "name": "科尔",
+    "faction": "补给承包商",
+    "affection": 0,
+    "trust": 0,
+    "intel": "西区管线补给承包商，实际在替西方情报口摸下层药剂渠道。"
+  },
+  "chen": {
+    "name": "老陈",
+    "faction": "极地站爆破工",
+    "affection": 0,
+    "trust": 0,
+    "intel": "极地站下来的老爆破工，靠高度酒压井下劳损，对美苏两边官僚都不买账。"
+  },
+  "stranger_robot": {
+    "name": "陌生机器人",
+    "faction": "未知",
+    "affection": 0,
+    "trust": 0,
+    "intel": "50 年款服务型机器人，浑身聚合物管路，门禁系统对它无反应。"
+  },
+  "bell": {
+    "name": "贝尔",
+    "faction": "出入境管理处",
+    "affection": 0,
+    "trust": 0,
+    "intel": "西区调来的老油条，不爱真查底档，爱借风控敲疏通费。"
+  },
+  "morozov": {
+    "name": "莫罗佐夫",
+    "faction": "保卫局一局",
+    "affection": 0,
+    "trust": 0,
+    "intel": "保卫局一局驻联委工作负责人，按东西区对等章程审定商户偿付能力。"
+  },
+  "hall": {
+    "name": "霍尔",
+    "faction": "国防情报局",
+    "affection": 0,
+    "trust": 0,
+    "intel": "国防情报局联络官，替中情局与国安委的部门倾轧擦屁股。"
+  },
+  "master_zhou": {
+    "name": "老周",
+    "faction": "极地站",
+    "affection": 0,
+    "trust": 0,
+    "intel": "极地站技术大拿，能在店里一眼看穿底档成色，最烦美苏在底下瞎折腾。"
+  }
+}

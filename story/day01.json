@@ -1,0 +1,600 @@
+{
+  "title": "底舱酒吧·第一日",
+  "day": 1,
+  "start": "pro_1",
+  "currency": "元",
+  "flags": {
+    "empathy": true,
+    "unlock_additives": false,
+    "unlock_upgrades": false
+  },
+  "cash": 30,
+  "nodes": {
+    "pro_1": {
+      "place": "下层·底舱酒吧",
+      "speaker": "旁白",
+      "text": "换气扇的轴承干磨得咔咔响。我借着吧台后的小镜子，按平左手腕内侧的仿生皮接缝。前任老板把钥匙搁在收银机上走了。今天头回上工，只顶吧台的尾班。",
+      "next": "pro_t1"
+    },
+    "pro_t1": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "自检结果——个人档案；历史信息（空）；聚合物版本（数据删除）；芯片版本（数据删除）；非法修改（已授权）；当前硬件存在冲突{（数据删除）版聚合物}{（数据删除）版芯片}；修改权限（需要外部介入授权）；机体运行【正常】；当前系统{大集体}【数据删除】版；已加载模块{情绪识别与分析}【未检测到版本】",
+      "next": "pro_t2"
+    },
+    "pro_t2": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "可用联系人{匿名}",
+      "next": "pro_t3"
+    },
+    "pro_t3": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "大集体网络搜索结果——检索公开网页后拦截",
+      "next": "pro_t4"
+    },
+    "pro_t4": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "个人信息证书追溯——错误",
+      "next": "pro_t5"
+    },
+    "pro_t5": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "检索信息已归档，情绪模块提示【个人情绪--紧张】（该数据违反【数据删除】条款）",
+      "next": "pro_t6"
+    },
+    "pro_t6": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "违规追溯——无违规上报",
+      "next": "pro_2"
+    },
+    "pro_2": {
+      "speaker": "旁白",
+      "text": "门禁灯跳绿。我拿抹布蹭干台面上的冷凝水，把两排杯子码齐。",
+      "next": "ivan_open"
+    },
+    "ivan_open": {
+      "place": "下层·底舱酒吧",
+      "speaker": "旁白",
+      "text": "门帘掀开，带进潮湿的铁锈和聚合物溶剂味。伊万摘下防静电手套扔在台面上，在最里头的角落坐下。",
+      "next": "ivan_l1"
+    },
+    "ivan_l1": {
+      "speaker": "ivan",
+      "emotion": "疲惫",
+      "text": "别上烈的，明早还得过体检。",
+      "next": "ivan_l2"
+    },
+    "ivan_l2": {
+      "speaker": "ivan",
+      "emotion": "疲惫",
+      "text": "在二号管网接口趴了四个钟头，苏联阀配西方线，修得手直抖。",
+      "next": "ivan_l3"
+    },
+    "ivan_l3": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "（他袖口沾着淡蓝色密封胶，光泽和管网常用的黑胶对不上，像是刚蹭的。）",
+      "options": [
+        {
+          "text": "推过温水，顺手递块干净擦手布",
+          "relationship": {
+            "ivan": 10
+          },
+          "trust": {
+            "ivan": 10
+          },
+          "set_flags": {
+            "ivan_water": true
+          },
+          "next": "ivan_a"
+        },
+        {
+          "text": "压低声音提醒他，袖口沾了蓝胶，上楼前擦干净",
+          "relationship": {
+            "ivan": -5
+          },
+          "trust": {
+            "ivan": 15
+          },
+          "set_flags": {
+            "ivan_warned_glue": true
+          },
+          "next": "ivan_b1"
+        },
+        {
+          "text": "不多问，直接开单",
+          "next": "ivan_order"
+        }
+      ]
+    },
+    "ivan_a": {
+      "speaker": "ivan",
+      "emotion": "放松",
+      "text": "（擦掉指缝里的油灰，抿了口水。）你这儿的过滤水没铁腥味，我受够管里的红水了。",
+      "next": "ivan_order"
+    },
+    "ivan_b1": {
+      "speaker": "ivan",
+      "emotion": "警觉",
+      "text": "（手停在半空，扯过衣角抹了两把。）你眼倒尖。",
+      "next": "ivan_b2"
+    },
+    "ivan_b2": {
+      "speaker": "我",
+      "text": "审计组刚换完班，别让人盯上。",
+      "next": "ivan_b3"
+    },
+    "ivan_b3": {
+      "speaker": "ivan",
+      "emotion": "低声",
+      "text": "……算我欠你。",
+      "next": "ivan_order"
+    },
+    "ivan_order": {
+      "type": "service",
+      "customer": "ivan",
+      "mood": "疲惫",
+      "mood_deep": "返航审批又被压了",
+      "order_text": "来杯甜的，低度。",
+      "recommend": [
+        "cola_milk"
+      ],
+      "accept": [
+        "cola_milk"
+      ],
+      "recommend_additive": "sedative",
+      "additive_effects": {
+        "sedative": {
+          "trust": 20
+        },
+        "stimulant": {
+          "trust": 20,
+          "affection": -10
+        },
+        "tea_filter": {
+          "trust": 10,
+          "affection": 10
+        }
+      },
+      "on_ok": {
+        "next": "ivan_ok",
+        "affection": 15,
+        "trust": 15
+      },
+      "on_bad": {
+        "next": "ivan_bad",
+        "affection": -15
+      }
+    },
+    "ivan_ok": {
+      "speaker": "ivan",
+      "emotion": "放松",
+      "text": "就是这口。头不是那么疼了，我要把事办完。",
+      "next": "ivan_leave"
+    },
+    "ivan_bad": {
+      "speaker": "ivan",
+      "emotion": "皱眉",
+      "text": "不对味。操，头好他妈疼，我要回去睡了。",
+      "next": "ivan_leave"
+    },
+    "ivan_leave": {
+      "speaker": "旁白",
+      "text": "他抓起防静电手套塞进兜里，掀开门帘前瞥了眼走廊顶上的监控灯。",
+      "next": "mira_open"
+    },
+    "mira_open": {
+      "place": "下层·底舱酒吧",
+      "speaker": "旁白",
+      "text": "伊万刚出去，门帘又被挑开条缝。穿西区夜班护工服的米拉侧身挤进来，把护目镜推到额头上，怀里紧搂着灰白色的保温箱。",
+      "next": "mira_l1"
+    },
+    "mira_l1": {
+      "speaker": "mira",
+      "emotion": "亢奋",
+      "text": "还有二十分钟换班，该换我上了。来杯酸的，越冲越好。",
+      "next": "mira_l2"
+    },
+    "mira_l2": {
+      "speaker": "mira",
+      "emotion": "亢奋",
+      "text": "西区下两层今晚临时抽调人手，连轴转十二个小时。",
+      "next": "mira_l3"
+    },
+    "mira_l3": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "（她穿着护工服，怀里保温箱却挂着机械暗锁。普通药箱用不着这东西。）",
+      "options": [
+        {
+          "text": "提醒她下两层气压低，连熬十二小时扛不住",
+          "relationship": {
+            "mira": 10
+          },
+          "set_flags": {
+            "mira_warned": true
+          },
+          "next": "mira_a"
+        },
+        {
+          "text": "替她腾出吧台边角，提醒箱子别贴着暖气管放",
+          "relationship": {
+            "mira": -5
+          },
+          "trust": {
+            "mira": 15
+          },
+          "set_flags": {
+            "mira_box_noticed": true
+          },
+          "next": "mira_b1"
+        },
+        {
+          "text": "照单调酒，不多嘴",
+          "next": "mira_order"
+        }
+      ]
+    },
+    "mira_a": {
+      "speaker": "mira",
+      "emotion": "苦笑",
+      "text": "班表早卡死了，不去扣半天工时。谢了，好意心领。",
+      "next": "mira_order"
+    },
+    "mira_b1": {
+      "speaker": "mira",
+      "emotion": "冷淡",
+      "text": "（把箱子往怀里收紧半寸。）你管得挺宽。",
+      "next": "mira_b2"
+    },
+    "mira_b2": {
+      "speaker": "我",
+      "text": "暖气管漏热，保温箱贴着放容易坏。",
+      "next": "mira_b3"
+    },
+    "mira_b3": {
+      "speaker": "mira",
+      "emotion": "压低声音",
+      "text": "……嘴严点，对咱俩都好。",
+      "next": "mira_order"
+    },
+    "mira_order": {
+      "type": "service",
+      "customer": "mira",
+      "mood": "亢奋",
+      "mood_deep": "替人带货，在躲巡逻",
+      "order_text": "酸的，提神，有青柠就多放点。",
+      "recommend": [
+        "lime_tonic"
+      ],
+      "accept": [
+        "lime_tonic",
+        "gin_lime",
+        "cola_lime"
+      ],
+      "upsell": {
+        "gin_lime": {
+          "affection": -10
+        }
+      },
+      "recommend_additive": "stimulant",
+      "additive_effects": {
+        "stimulant": {
+          "affection": -5,
+          "trust": 20,
+          "set_flags": {
+            "mira_boosted": true
+          }
+        },
+        "sedative": {
+          "affection": -10,
+          "trust": 15
+        },
+        "tea_filter": {
+          "trust": 10
+        }
+      },
+      "on_ok": {
+        "next": "mira_ok",
+        "affection": 15,
+        "trust": 15,
+        "tip": 2
+      },
+      "on_bad": {
+        "next": "mira_bad",
+        "affection": -15
+      }
+    },
+    "mira_ok": {
+      "speaker": "mira",
+      "emotion": "痛快",
+      "text": "嘶——够劲。行了，这杯算欠你个人情。",
+      "next": "mira_branch"
+    },
+    "mira_bad": {
+      "speaker": "mira",
+      "emotion": "失望",
+      "text": "没效果啊老兄，算了，我值班去了。",
+      "next": "mira_branch"
+    },
+    "mira_branch": {
+      "branch": [
+        {
+          "requires": {
+            "ivan_ok": true
+          },
+          "next": "mira_ivan_ok"
+        },
+        {
+          "next": "mira_leave"
+        }
+      ]
+    },
+    "mira_ivan_ok": {
+      "speaker": "mira",
+      "emotion": "随口",
+      "text": "刚才出去那个穿工装的，是二号管网的伊万吧？他这阵子老往西区边上转悠，好像在打听什么船票。",
+      "next": "mira_ivan_ok2"
+    },
+    "mira_ivan_ok2": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "（管网工往西区打听船票，真够奇怪的，这俩东西能有什么交集。）",
+      "set_flags": {
+        "ivan_west_rumor": true
+      },
+      "next": "mira_leave"
+    },
+    "mira_leave": {
+      "speaker": "旁白",
+      "text": "她把保温箱夹在肋下，拉好拉链，拐进走廊的换班人流里。",
+      "next": "kessler_open"
+    },
+    "kessler_open": {
+      "place": "下层·底舱酒吧",
+      "speaker": "旁白",
+      "text": "换班钟响过，店里空了下来。门禁灯连亮三下，声响和普通刷卡不同。凯斯勒推门进来，制服领口扣到顶，腋下夹着铝制记录板。",
+      "next": "kessler_l1"
+    },
+    "kessler_l1": {
+      "speaker": "kessler",
+      "emotion": "冷淡",
+      "text": "联合审计组例行核查。今晚门禁过闸几人次？",
+      "next": "kessler_l2"
+    },
+    "kessler_l2": {
+      "speaker": "kessler",
+      "emotion": "冷淡",
+      "text": "名字不用报，我要数字。顺便来杯烈的，不放糖。",
+      "next": "kessler_l3"
+    },
+    "kessler_l3": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "（记录板连着门禁总闸。他要数字不要名字，摆明了试我嘴实不实。）",
+      "options": [
+        {
+          "text": "报实数：两位熟客，刚走不久",
+          "relationship": {
+            "kessler": 10
+          },
+          "trust": {
+            "kessler": 20
+          },
+          "set_flags": {
+            "kessler_honest": true
+          },
+          "next": "kessler_a"
+        },
+        {
+          "text": "推说今晚换班闹腾，把话头引回酒上",
+          "requires": {
+            "empathy": true
+          },
+          "trust": {
+            "kessler": 10
+          },
+          "set_flags": {
+            "kessler_deflected": true
+          },
+          "next": "kessler_d"
+        },
+        {
+          "text": "推说换班太吵，今晚没人进店",
+          "relationship": {
+            "kessler": -10
+          },
+          "trust": {
+            "kessler": -10
+          },
+          "set_flags": {
+            "kessler_lied": true
+          },
+          "next": "kessler_c"
+        }
+      ]
+    },
+    "kessler_a": {
+      "speaker": "kessler",
+      "emotion": "缓和",
+      "text": "两位。和门禁对得上。",
+      "next": "kessler_order"
+    },
+    "kessler_d": {
+      "speaker": "kessler",
+      "emotion": "打量",
+      "text": "（合上记录板，指节在台面叩了两下。）倒是个明白人。行，公事记完了，只谈酒。",
+      "next": "kessler_order"
+    },
+    "kessler_c": {
+      "speaker": "kessler",
+      "emotion": "冷淡",
+      "text": "门禁系统比你记性好。下次别拿这种话糊弄我。",
+      "next": "kessler_order"
+    },
+    "kessler_order": {
+      "type": "service",
+      "customer": "kessler",
+      "mood": "冷淡",
+      "mood_deep": "上头盯紧了下层走私",
+      "order_text": "烈的，不放糖，干净点。",
+      "recommend": [
+        "gin_tonic"
+      ],
+      "accept": [
+        "gin_tonic",
+        "gin_lime",
+        "lime_gin_tonic"
+      ],
+      "upsell": {
+        "lime_gin_tonic": {
+          "affection": -10
+        }
+      },
+      "recommend_additive": "sedative",
+      "additive_effects": {
+        "sedative": {
+          "trust": 20,
+          "affection": -10,
+          "set_flags": {
+            "kessler_suspects": true
+          }
+        },
+        "stimulant": {
+          "trust": 10,
+          "affection": -10
+        },
+        "tea_filter": {
+          "trust": 10
+        }
+      },
+      "on_ok": {
+        "next": "kessler_ok",
+        "affection": 15,
+        "trust": 15,
+        "tip": 4
+      },
+      "on_bad": {
+        "next": "kessler_bad",
+        "trust": -15
+      }
+    },
+    "kessler_ok": {
+      "speaker": "kessler",
+      "emotion": "缓和",
+      "text": "够利索。",
+      "next": "kessler_close1"
+    },
+    "kessler_bad": {
+      "speaker": "kessler",
+      "emotion": "皱眉",
+      "text": "水兑多了。下回机灵点。",
+      "next": "kessler_close1"
+    },
+    "kessler_close1": {
+      "speaker": "kessler",
+      "emotion": "冷淡",
+      "text": "行了，今天算你提前打烊。我把店里的营业限额开了，系统里记我当末位客人。",
+      "next": "kessler_close2"
+    },
+    "kessler_close2": {
+      "speaker": "kessler",
+      "emotion": "疲惫",
+      "text": "外头那帮同事全在瞎转。街区出了异常，东边西边两头情报口全闭着嘴，半点风声不漏。上头查不出东西，刚下通知扩大封控，只能拿限额把人往街上和岗位里赶。",
+      "next": "kessler_pay_branch"
+    },
+    "kessler_pay_branch": {
+      "branch": [
+        {
+          "requires": {
+            "affection_kessler": 20
+          },
+          "next": "kessler_pay_high"
+        },
+        {
+          "requires": {
+            "affection_kessler": 10
+          },
+          "next": "kessler_pay_mid"
+        },
+        {
+          "next": "kessler_pay_none"
+        }
+      ]
+    },
+    "kessler_pay_high": {
+      "speaker": "kessler",
+      "emotion": "缓和",
+      "text": "（摸出几张补贴票拍在台面上。）停业补贴，按顶格算的。别往外说。",
+      "options": [
+        {
+          "text": "收下补贴票",
+          "cash": 10,
+          "next": "kessler_leave"
+        }
+      ]
+    },
+    "kessler_pay_mid": {
+      "speaker": "kessler",
+      "emotion": "冷淡",
+      "text": "（在终端上划了笔账。）停业补贴，勉强够你今天电费。",
+      "options": [
+        {
+          "text": "收下补贴",
+          "cash": 5,
+          "next": "kessler_leave"
+        }
+      ]
+    },
+    "kessler_pay_none": {
+      "speaker": "kessler",
+      "emotion": "冷淡",
+      "text": "补贴额度紧，你这儿记了异常，不补。早点拉闸。",
+      "options": [
+        {
+          "text": "（点头）",
+          "next": "kessler_leave"
+        }
+      ]
+    },
+    "kessler_leave": {
+      "speaker": "旁白",
+      "text": "凯斯勒把记录板夹回腋下，出门前停顿半秒，瞥向吧台角落的老式短波接收器。",
+      "next": "day_end"
+    },
+    "day_end": {
+      "type": "day_end",
+      "place": "下层·底舱酒吧",
+      "speaker": "旁白",
+      "text": "本日营业限额已满。我收起酒杯，拉下卷闸门。",
+      "next": "radio_1",
+      "skip_next": "camp"
+    },
+    "radio_1": {
+      "speaker": "旁白",
+      "text": "拉下卷闸门，我拧开吧台底下的老式短波接收器。电流沙沙响，压过换气扇，晚间地月联播正好开播。",
+      "next": "radio_2"
+    },
+    "radio_2": {
+      "speaker": "短波电台",
+      "text": "「地球简讯：加勒比联合浮空城今日完成季度能源主缆联合审计，各方代表重申遵守非军事化条款。」",
+      "next": "radio_3"
+    },
+    "radio_3": {
+      "speaker": "短波电台",
+      "text": "「月面通告：协和城西区下两层今晚起实施十二小时临时封控。联合审计组提醒下层商户按时核对门禁，严禁私藏未登记聚合物及生化制品。」",
+      "next": "camp"
+    },
+    "camp": {
+      "speaker": "我",
+      "kind": "thought",
+      "text": "（我拧死旋钮，关掉了电台。）",
+      "next_story": "res://story/day02.json"
+    }
+  }
+}

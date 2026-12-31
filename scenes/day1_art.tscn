@@ -1,0 +1,90 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://art/fullroom/Day1.gd" id="1_main"]
+[ext_resource type="Script" path="res://BarData.gd" id="2_data"]
+[ext_resource type="Script" path="res://StoryManager.gd" id="3_story"]
+[ext_resource type="Script" path="res://SaveManager.gd" id="4_save"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue_box.tscn" id="5_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/bar_panel.tscn" id="6_bar"]
+[ext_resource type="PackedScene" path="res://scenes/upgrade_panel.tscn" id="7_up"]
+[ext_resource type="PackedScene" path="res://scenes/stash_panel.tscn" id="8_stash"]
+
+[ext_resource type="Script" path="res://art/fullroom/Day1View.gd" id="9_art"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.09, 0.12, 1)
+
+[node name="BarView" type="Node2D" parent="Background"]
+script = ExtResource("9_art")
+
+[node name="Data" type="Node" parent="."]
+script = ExtResource("2_data")
+
+[node name="StoryManager" type="Node" parent="."]
+script = ExtResource("3_story")
+
+[node name="SaveManager" type="Node" parent="."]
+script = ExtResource("4_save")
+
+[node name="UI" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 104.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="Status" type="Label" parent="UI"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "第 1 日"
+
+[node name="Save" type="Button" parent="UI"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "存档"
+
+[node name="Load" type="Button" parent="UI"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "读档"
+
+[node name="Restart" type="Button" parent="UI"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "重新开始"
+
+[node name="DialogueBox" parent="." instance=ExtResource("5_dlg")]
+layout_mode = 1
+
+[node name="BarPanel" parent="." instance=ExtResource("6_bar")]
+visible = false
+layout_mode = 1
+
+[node name="UpgradePanel" parent="." instance=ExtResource("7_up")]
+visible = false
+layout_mode = 1
+
+[node name="StashPanel" parent="." instance=ExtResource("8_stash")]
+visible = false
+layout_mode = 1

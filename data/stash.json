@@ -1,0 +1,23 @@
+{
+  "items": [
+    {
+      "id": "item_valve",
+      "name": "磨号稳压阀",
+      "desc": "编号磨平的管网稳压阀，西区苏区接口通用。",
+      "auto_sell_price": 18,
+      "auto_sell_requires_flag": "unlock_additives",
+      "poly_requires_upgrade": "poly_lv1",
+      "poly_effect_flag": "bar_valve_installed",
+      "poly_maintenance_delta": -3,
+      "poly_btn_label": "自行改装（焊入供氧支管）",
+      "poly_desc": "焊进吧台供氧支管，后续每日基础维护费永久 -3 元。",
+      "poly_feedback": "稳压阀已焊入吧台供氧支管。每日基础维护费 -3 元。",
+      "intel_requires_flag": "cole_partner",
+      "intel_report_price": 45,
+      "intel_report_score": 1,
+      "intel_report_flag": "reported_mateo",
+      "intel_report_btn_label": "上报供货人（+45 元·假证账户）",
+      "intel_report_feedback": "已将马特奥与稳压阀信息上传至加密通道。假证账户入账 +45 元。"
+    }
+  ]
+}

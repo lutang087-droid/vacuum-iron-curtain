@@ -1,0 +1,59 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://DialogueBox.gd" id="1_dlg"]
+
+[node name="DialogueBox" type="PanelContainer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_dlg")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="Row" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="VBox" type="VBoxContainer" parent="Margin/Row"]
+size_flags_horizontal = 3
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SpeakerRow" type="HBoxContainer" parent="Margin/Row/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Speaker" type="Label" parent="Margin/Row/VBox/SpeakerRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "伊万"
+
+[node name="EmotionTag" type="Label" parent="Margin/Row/VBox/SpeakerRow"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.95, 0.75, 0.35, 1)
+theme_override_font_sizes/font_size = 15
+text = "〔疲惫〕"
+
+[node name="Body" type="Label" parent="Margin/Row/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+text = "（角色图片占位框）"
+
+[node name="Options" type="GridContainer" parent="Margin/Row/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+
+[node name="Advance" type="Button" parent="Margin/Row"]
+layout_mode = 2
+text = "继续"

@@ -1,0 +1,63 @@
+{
+  "abilities": {
+    "empathy":        {"name": "察觉情绪",   "desc": "看见客人的情绪、合适的酒，以及每句话的代价。"},
+    "empathy_plus":   {"name": "深层心事",   "desc": "在情绪标签旁多显示一层心事。"},
+    "comp_lv1":       {"name": "商业容错",   "desc": "上错酒也照收全额酒钱；调错与强行推销的好感惩罚减免约六成。", "bad_pay_ratio": 1.0, "bad_penalty_cut_ratio": 0.6},
+    "comp_lv2":       {"name": "老练手腕",   "desc": "加料带来的负面好感减半；调对酒时小费 +4。", "additive_penalty_cut_ratio": 0.5, "tip_bonus": 4},
+    "poly_lv1":       {"name": "加料推荐",   "desc": "调酒台高亮该给这位客人加哪种料（多为掉少量好感、换大量信任）。"},
+    "poly_lv2":       {"name": "工程手腕",   "desc": "面对审计组/安全官可解锁欺骗与物理遮挡选项；可动用工程能力帮客人解决麻烦。"},
+    "unlock_hybrid":  {"name": "突破合并",   "desc": "（预留）解锁和平主义之外的选项、屏蔽工程师日志回传、接取超出酒保范围的委托。"},
+    "tech_strain":    {"name": "毒株改造",   "desc": "（预留）破戒技术旗标。"},
+    "tech_cn":        {"name": "中国技术",   "desc": "（预留）破戒技术旗标。"},
+    "tech_carib":     {"name": "加勒比改造", "desc": "（预留）破戒技术旗标。"},
+    "intel":          {"name": "内线情报",   "desc": "（已冻结）调酒时能看到客人的底细、阵营和信任度。"},
+    "steady":         {"name": "熟手",       "desc": "（已冻结）每杯酒多拿 2 元小费。", "tip_bonus": 2}
+  },
+  "economy": {
+    "maintenance_base": 8,
+    "maintenance_poly_lv1": 12,
+    "maintenance_poly_lv2": 18,
+    "overload_fee": 15,
+    "bill_every_days": 3,
+    "bill_amount": 40
+  },
+  "trust_gates": {
+    "熟人": 30,
+    "托底": 60,
+    "死党": 90
+  },
+  "tracks": {
+    "polymer": {
+      "name": "聚合物线",
+      "tiers": [
+        {"id": "poly1", "name": "加料推荐", "cost": {"cash": 40}, "grants": {"ability": "poly_lv1"}, "desc": "解锁调酒台的加料推荐高亮；基础维护费涨到 12 元/日。"},
+        {"id": "poly2", "name": "工程手腕", "cost": {"cash": 65}, "requires": {"poly_lv1": true}, "grants": {"ability": "poly_lv2"}, "desc": "解锁欺骗审计组与动用工程能力的选项；基础维护费涨到 18 元/日。"}
+      ]
+    },
+    "compute": {
+      "name": "算力线",
+      "tiers": [
+        {"id": "comp1", "name": "商业容错", "cost": {"cash": 30}, "grants": {"ability": "comp_lv1"}, "desc": "上错酒照收全额酒钱，调错与强行推销的好感惩罚减免约六成。"},
+        {"id": "comp2", "name": "老练手腕", "cost": {"cash": 50}, "requires": {"comp_lv1": true}, "grants": {"ability": ["comp_lv2", "empathy_plus"]}, "desc": "解锁深层心事；加料负面好感减半；调对酒小费 +4。"}
+      ]
+    },
+    "breakthrough": {
+      "name": "破戒",
+      "requires": {"trust_ivan": 60},
+      "options": [
+        {"id": "strain",    "name": "毒株改造",   "grants": {"ability": "tech_strain"}},
+        {"id": "sino",      "name": "中国技术",   "grants": {"ability": "tech_cn"}},
+        {"id": "caribbean", "name": "加勒比改造", "grants": {"ability": "tech_carib"}}
+      ]
+    },
+    "hybrid": {
+      "name": "突破 / 合并",
+      "tiers": [
+        {"id": "hybrid_unlock", "name": "突破合并", "cost": {"cash": 100},
+         "requires": {"any_trust": 90, "any_flag": ["tech_strain", "tech_cn", "tech_carib"]},
+         "grants": {"ability": "unlock_hybrid"},
+         "desc": "（预留）解锁和平主义之外的选项、屏蔽工程师日志回传、接取超出酒保范围的委托。"}
+      ]
+    }
+  }
+}

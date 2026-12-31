@@ -1,0 +1,168 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://BarCounter.gd" id="1_bar"]
+
+[node name="BarPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bar")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.04, 0.78)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(1040, 560)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "调酒台"
+
+[node name="Order" type="Label" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+text = "「给我一杯甜的，别太烈。」"
+
+[node name="Intel" type="Label" parent="Center/Panel/Margin/VBox"]
+visible = false
+layout_mode = 2
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.55, 0.8, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+text = "情报："
+
+[node name="Body" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="Left" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Body"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GridTitle" type="Label" parent="Center/Panel/Margin/VBox/Body/Left"]
+layout_mode = 2
+text = "食材（最多选 3 种）"
+
+[node name="BaseTitle" type="Label" parent="Center/Panel/Margin/VBox/Body/Left"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.86, 1)
+theme_override_font_sizes/font_size = 13
+text = "基酒"
+
+[node name="BaseRow" type="HFlowContainer" parent="Center/Panel/Margin/VBox/Body/Left"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="MixerTitle" type="Label" parent="Center/Panel/Margin/VBox/Body/Left"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.86, 1)
+theme_override_font_sizes/font_size = 13
+text = "辅料"
+
+[node name="MixerRow" type="HFlowContainer" parent="Center/Panel/Margin/VBox/Body/Left"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="SelectedTitle" type="Label" parent="Center/Panel/Margin/VBox/Body/Left"]
+layout_mode = 2
+text = "已选（点一下撤销）"
+
+[node name="Selected" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Body/Left"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AdditiveTitle" type="Label" parent="Center/Panel/Margin/VBox/Body/Left"]
+layout_mode = 2
+text = "加料（单选）"
+
+[node name="Additives" type="HFlowContainer" parent="Center/Panel/Margin/VBox/Body/Left"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="AdditiveHint" type="Label" parent="Center/Panel/Margin/VBox/Body/Left"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.86, 0.62, 1)
+theme_override_font_sizes/font_size = 13
+text = ""
+
+[node name="Message" type="Label" parent="Center/Panel/Margin/VBox/Body/Left"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.6, 0.5, 1)
+text = ""
+
+[node name="Actions" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Body/Left"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Serve" type="Button" parent="Center/Panel/Margin/VBox/Body/Left/Actions"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "上酒"
+
+[node name="BugCheck" type="CheckBox" parent="Center/Panel/Margin/VBox/Body/Left/Actions"]
+layout_mode = 2
+visible = false
+text = "顺手粘上拾音片"
+
+[node name="Clear" type="Button" parent="Center/Panel/Margin/VBox/Body/Left/Actions"]
+layout_mode = 2
+text = "清空"
+
+[node name="Back" type="Button" parent="Center/Panel/Margin/VBox/Body/Left/Actions"]
+layout_mode = 2
+text = "先不调"
+
+[node name="Right" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="HintTitle" type="Label" parent="Center/Panel/Margin/VBox/Body/Right"]
+layout_mode = 2
+text = "酒谱"
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Margin/VBox/Body/Right"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Hint" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Body/Right/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4

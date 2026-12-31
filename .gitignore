@@ -1,0 +1,35 @@
+# Godot 4
+.godot/
+.import/
+export_credentials.cfg
+*.translation
+# Local builds, caches and test output
+/build/
+/dist/
+/exports/
+/screenshots/
+*.pck
+*.exe
+*.zip
+*.log
+__pycache__/
+*.pyc
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+# Local credentials and saved games
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.key
+*.keystore
+*.jks
+/secrets/
+/story/_archive/
+/bar_remaster.json
+/bar_demo_save.json

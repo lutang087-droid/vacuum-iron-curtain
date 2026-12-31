@@ -1,0 +1,44 @@
+{
+  "ingredients": {
+    "gin":     {"name": "干金酒",     "category": "base",  "tags": ["烈", "干爽"], "desc": "中立区常见工业杜松子酒，带松木涩味"},
+    "tonic":   {"name": "奎宁气水",   "category": "mixer", "tags": ["苦", "清爽"], "desc": "防辐射配给气水，带微苦药味"},
+    "cola":    {"name": "晴空汽水",   "category": "mixer", "tags": ["甜", "低度"], "desc": "西方廉价碳酸甜水"},
+    "lime":    {"name": "浓缩青柠液", "category": "mixer", "tags": ["酸"],         "desc": "水培舱压出的维 C 酸汁"},
+    "milk":    {"name": "蛋白乳",     "category": "mixer", "tags": ["甜", "温和"], "desc": "下层管网工常喝的合成奶"},
+    "syrup":   {"name": "甜菜糖浆",   "category": "mixer", "tags": ["甜", "浓"],   "desc": "工业甜味剂，腻人但供能快"},
+
+    "vodka":   {"name": "配给伏特加", "category": "base",  "tags": ["烈", "纯"],     "requires_flag": "unlock_full_menu", "desc": "苏联下层硬通货，无色无味只剩辣"},
+    "whiskey": {"name": "合成波本",   "category": "base",  "tags": ["烈", "焦香"],   "requires_flag": "unlock_full_menu", "desc": "西方流水线熏制的仿橡木威士忌"},
+    "rum":     {"name": "黑朗姆",     "category": "base",  "tags": ["烈", "甜", "重"], "requires_flag": "unlock_full_menu", "desc": "加勒比浮空城水培甘蔗酿的深色烈酒"},
+    "baijiu":  {"name": "极地高粱烧", "category": "base",  "tags": ["极烈", "冲"],   "requires_flag": "unlock_full_menu", "desc": "中国极地站流出的高度粮食酒"}
+  },
+  "recipes": [
+    {"id": "cola_milk",      "name": "软着陆",   "mix": ["cola", "milk"],         "tags": ["甜", "温和", "无酒精"], "price": 10},
+    {"id": "syrup_milk",     "name": "浓奶配给", "mix": ["milk", "syrup"],        "tags": ["甜", "浓", "无酒精"],   "price": 11},
+    {"id": "lime_tonic",     "name": "电弧",     "mix": ["lime", "tonic"],        "tags": ["酸", "苦", "无酒精"],   "price": 12},
+    {"id": "cola_lime",      "name": "塑料阳光", "mix": ["cola", "lime"],         "tags": ["甜", "酸", "无酒精"],   "price": 9},
+    {"id": "gin_lime",       "name": "刮锈水",   "mix": ["gin", "lime"],          "tags": ["烈", "酸"],             "price": 13},
+    {"id": "gin_tonic",      "name": "冷铁",     "mix": ["gin", "tonic"],         "tags": ["烈", "干爽"],           "price": 14},
+    {"id": "lime_gin_tonic", "name": "失压",     "mix": ["gin", "lime", "tonic"], "tags": ["烈", "酸", "清爽"],     "price": 16},
+
+    {"id": "vodka_milk",     "name": "防冻液",   "mix": ["milk", "vodka"],        "tags": ["烈", "温和"],           "price": 13, "requires_flag": "unlock_full_menu"},
+    {"id": "vodka_cola",     "name": "铁幕",     "mix": ["cola", "vodka"],        "tags": ["烈", "甜"],             "price": 13, "requires_flag": "unlock_full_menu"},
+    {"id": "vodka_lime",     "name": "螺丝刀",   "mix": ["lime", "vodka"],        "tags": ["烈", "酸"],             "price": 12, "requires_flag": "unlock_full_menu"},
+    {"id": "whiskey_tonic",  "name": "高球",     "mix": ["tonic", "whiskey"],     "tags": ["烈", "焦香", "清爽"],   "price": 15, "requires_flag": "unlock_full_menu"},
+    {"id": "whiskey_syrup",  "name": "旧日时光", "mix": ["syrup", "whiskey"],     "tags": ["烈", "焦香", "甜"],     "price": 16, "requires_flag": "unlock_full_menu"},
+    {"id": "rum_cola_lime",  "name": "浮空城",   "mix": ["cola", "lime", "rum"],  "tags": ["烈", "甜", "酸"],       "price": 17, "requires_flag": "unlock_full_menu"},
+    {"id": "rum_syrup",      "name": "焦油舱",   "mix": ["rum", "syrup"],         "tags": ["烈", "重甜"],           "price": 14, "requires_flag": "unlock_full_menu"},
+    {"id": "baijiu_lime",    "name": "醒神烧",   "mix": ["baijiu", "lime"],       "tags": ["极烈", "酸冲"],         "price": 15, "requires_flag": "unlock_full_menu"},
+    {"id": "vodka_whiskey",  "name": "临界点",   "mix": ["vodka", "whiskey"],     "tags": ["双烈", "买醉"],         "price": 18, "requires_flag": "unlock_full_menu"},
+    {"id": "baijiu_vodka",   "name": "焊死",     "mix": ["baijiu", "vodka"],      "tags": ["极烈", "双烈"],         "price": 19, "requires_flag": "unlock_full_menu"}
+  ],
+  "additives": {
+    "none":          {"name": "不加料",             "short": "不加料", "cost": 0,  "desc": "守规矩，零风险"},
+    "electrolyte":   {"name": "工业盐片",           "short": "盐片",   "cost": 1,  "requires_flag": "unlock_additives", "desc": "专治脱水头疼，小额稳涨好感"},
+    "sedative":      {"name": "晴空滴剂",           "short": "滴剂",   "cost": 2,  "requires_flag": "unlock_additives", "desc": "西方镇静微调剂；压焦躁、套真话，体制内喝了体检可能报警"},
+    "stimulant":     {"name": "聚能液",             "short": "聚能",   "cost": 2,  "requires_flag": "unlock_additives", "desc": "工业提神剂；帮夜班/逃亡客人硬撑，大幅加信任，透支好感"},
+    "tea_filter":    {"name": "解毒茶粉",           "short": "茶粉",   "cost": 2,  "requires_flag": "unlock_additives", "desc": "中国区过滤粉，貌似不是有机物；压异味、降戒备、清生化残留"},
+    "overproof":     {"name": "工业原浆",           "short": "原浆",   "cost": 3,  "requires_flag": "unlock_additives", "desc": "偷加高浓度酒精，灌醉套死话，极易喝翻触发风控"},
+    "proto_polymer": {"name": "原型无标识聚合物",   "short": "原型液", "cost": 18, "requires_flag": "unlock_proto_polymer", "desc": "高纯度无标号原液，效果待定（当前无授予方）"}
+  }
+}
