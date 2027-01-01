@@ -33,3 +33,5 @@ Thumbs.db
 /story/_archive/
 /bar_remaster.json
 /bar_demo_save.json
+# Rebuild from the public voice catalog for offline release builds.
+/audio/speech/

@@ -16,10 +16,13 @@ extends Control
 
 var notice := ""
 var d4_leave_warned := false
+var audio_desk := preload("res://AudioDesk.gd").new()
 
 func _ready() -> void:
 	ivan_preview = ivan_preview or "--ivan-preview" in OS.get_cmdline_user_args()
 	view.dress(self)
+	add_child(audio_desk)
+	audio_desk.setup(self)
 	if ivan_preview:
 		SaveManager.save_path = "user://bar_scene_preview.json"
 	data.load_all()
@@ -113,6 +116,7 @@ func _render_node() -> void:
 
 	var advance_text := "继续" if node.has("next") or node.has("next_story") else "重新开始"
 	dialogue.show_line(speaker, text, options, emotion, advance_text)
+	audio_desk.present(story.day, story.current_node_id)
 	if node_type == "demo_end":
 		dialogue.advance_button.visible = false
 	_update_status()
@@ -282,10 +286,12 @@ func _on_load() -> void:
 	view.reset_glass()
 	d4_leave_warned = false
 	notice = "读档成功"
+	audio_desk.active = ""
 	_close_panels()
 	_render_node()
 
 func _on_restart() -> void:
+	audio_desk.active = ""
 	view.reset_glass()
 	story.load_story(_story_path())
 	if ivan_preview and story.day == 1:
@@ -296,6 +302,7 @@ func _on_restart() -> void:
 	_render_node()
 
 func _close_panels() -> void:
+	audio_desk.control.button_pressed = false
 	bar.visible = false
 	upgrades.visible = false
 	stash_panel.visible = false

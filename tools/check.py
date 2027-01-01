@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 
-SUITES = ("story_regression", "cole_regression", "ui_regression", "layout_regression", "shift_check")
+SUITES = ("story_regression", "cole_regression", "ui_regression", "layout_regression", "shift_check", "audio_regression")
 
 
 def main():

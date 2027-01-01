@@ -47,6 +47,7 @@ func switch_to(which: int) -> void:
 		return
 	story.load_story("res://story/day01.json")
 	story.current_node_id = INTERVIEWS[which]
+	audio_desk.active = ""
 	notice = ""
 	d4_leave_warned = false
 	view.reset_glass()
@@ -62,6 +63,18 @@ func _input(event: InputEvent) -> void:
 		win.mode = Window.MODE_WINDOWED if win.mode == Window.MODE_FULLSCREEN else Window.MODE_FULLSCREEN
 		get_viewport().set_input_as_handled()
 		return
+	if not confirm_reset.visible and $UI.visible:
+		if event.keycode == KEY_ESCAPE and audio_desk.panel.visible:
+			audio_desk.control.button_pressed = false
+			get_viewport().set_input_as_handled()
+			return
+		if event.keycode in [KEY_V, KEY_M] and not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed):
+			if event.keycode == KEY_V:
+				audio_desk.play_current()
+			else:
+				audio_desk.toggle_music()
+			get_viewport().set_input_as_handled()
+			return
 	if bar.visible or upgrades.visible or stash_panel.visible:
 		if event.keycode == KEY_ESCAPE:
 			_close_panels()
@@ -78,7 +91,7 @@ func _input(event: InputEvent) -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
-	if bar.visible or upgrades.visible or stash_panel.visible or not $UI.visible or confirm_reset.visible:
+	if bar.visible or upgrades.visible or stash_panel.visible or not $UI.visible or confirm_reset.visible or audio_desk.panel.visible:
 		return
 	match event.keycode:
 		KEY_F:
